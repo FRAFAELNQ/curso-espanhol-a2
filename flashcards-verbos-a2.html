@@ -734,6 +734,7 @@ const NOTES = {
   protagonizarNote: { pt: "Presente regular. No pretérito (yo): protagonicé (z→c).", es: "Presente regular. En pretérito (yo): protagonicé (z→c).", en: "Regular in the present. Preterite (yo): protagonicé (z→c)." },
   encontrarseNote: { pt: "Encontrarse con alguém = ver/encontrar uma pessoa. Encontrar algo = achar uma coisa. Pretérito: me encontré con María.", es: "Encontrarse con alguien = verse con una persona. Encontrar algo = hallar una cosa. Pretérito: me encontré con María.", en: "Encontrarse con someone = to meet someone. Encontrar algo = to find something. Preterite: me encontré con María." },
   llegarNote: { pt: "Presente regular. No pretérito (yo): llegué (g→gu).", es: "Presente regular. En pretérito (yo): llegué (g→gu).", en: "Regular in the present. Preterite (yo): llegué (g→gu)." },
+  navegarNote: { pt: "Presente regular. No pretérito (yo): navegué (g→gu).", es: "Presente regular. En pretérito (yo): navegué (g→gu).", en: "Regular in the present. Preterite (yo): navegué (g→gu)." },
   cogerNote: { pt: "Yo coJo (g→j por ortografia). Pretérito regular: cogí, cogiste, cogió… Em outros países pode ter outro significado.", es: "«Yo» cojo (g→j por ortografía). Pretérito regular: cogí, cogiste, cogió… En España: coger el metro/el autobús.", en: "«Yo» cojo (g→j for spelling). Regular preterite: cogí, cogiste, cogió… In Spain: coger el metro / el autobús." },
   convencerNote: { pt: "«Yo»: convenzo (c→z por ortografia). Pretérito regular: convencí, convenciste, convenció…", es: "«Yo»: convenzo (c→z por ortografía). Pretérito regular: convencí, convenciste, convenció…", en: "«Yo»: convenzo (c→z for spelling). Regular preterite: convencí, convenciste, convenció…" },
   ensenarNote: { pt: "Presente regular. Enseñar = ensinar. Empezar a enseñar.", es: "Presente regular. Enseñar = dar clase o mostrar. Empezó a enseñar.", en: "Regular in the present. Enseñar = to teach or to show. Empezó a enseñar." },
@@ -941,6 +942,12 @@ const verbs = [
   { word: "aparcar", meaning: "",sticker: "🅿️",groupKey: "ar", forms: ["aparco","aparcas","aparca","aparcamos","aparcáis","aparcan"], noteKey: "publicarNote" },
   { word: "negociar", meaning: "",sticker: "🤝",groupKey: "ar", forms: ["negocio","negocias","negocia","negociamos","negociáis","negocian"], noteKey: "sameHablar" },
   { word: "relajarse", meaning: "",sticker: "😌",groupKey: "ar-refl", forms: ["me relajo","te relajas","se relaja","nos relajamos","os relajáis","se relajan"], noteKey: "reflexive" },
+  { word: "matricularse", meaning: "",sticker: "📝",groupKey: "ar-refl", forms: ["me matriculo","te matriculas","se matricula","nos matriculamos","os matriculáis","se matriculan"], noteKey: "reflexive" },
+  { word: "descubrir", meaning: "",sticker: "🔍",groupKey: "ir", forms: ["descubro","descubres","descubre","descubrimos","descubrís","descubren"], noteKey: "sameSubir" },
+  { word: "guardar", meaning: "",sticker: "🗄️",groupKey: "ar", forms: ["guardo","guardas","guarda","guardamos","guardáis","guardan"], noteKey: "sameHablar" },
+  { word: "navegar", meaning: "",sticker: "🌐",groupKey: "ar", forms: ["navego","navegas","navega","navegamos","navegáis","navegan"], noteKey: "navegarNote" },
+  { word: "usar", meaning: "",sticker: "🔧",groupKey: "ar", forms: ["uso","usas","usa","usamos","usáis","usan"], noteKey: "sameHablar" },
+  { word: "destapar", meaning: "",sticker: "🍾",groupKey: "ar", forms: ["destapo","destapas","destapa","destapamos","destapáis","destapan"], noteKey: "sameHablar" },
   { word: "reservar", meaning: "",sticker: "📅",groupKey: "ar", forms: ["reservo","reservas","reserva","reservamos","reserváis","reservan"], noteKey: "sameHablar" },
   { word: "charlar", meaning: "",sticker: "💬",groupKey: "ar", forms: ["charlo","charlas","charla","charlamos","charláis","charlan"], noteKey: "sameHablar" },
   { word: "valorar", meaning: "",sticker: "⭐",groupKey: "ar", forms: ["valoro","valoras","valora","valoramos","valoráis","valoran"], noteKey: "sameHablar" },
@@ -1199,6 +1206,12 @@ const MEAN = {
   "aparcar": { pt: "estacionar", en: "to park" },
   "negociar": { pt: "negociar", en: "to negotiate" },
   "relajarse": { pt: "relaxar-se", en: "to relax" },
+  "matricularse": { pt: "matricular-se", en: "to enroll / to register" },
+  "descubrir": { pt: "descobrir", en: "to discover" },
+  "guardar": { pt: "guardar", en: "to keep / to put away" },
+  "navegar": { pt: "navegar", en: "to browse / to sail" },
+  "usar": { pt: "usar", en: "to use" },
+  "destapar": { pt: "destapar / abrir", en: "to uncork / to uncover" },
   "reservar": { pt: "reservar", en: "to book / to reserve" },
   "charlar": { pt: "conversar / bater papo", en: "to chat" },
   "valorar": { pt: "valorizar / avaliar", en: "to rate / to value" },
@@ -1473,6 +1486,54 @@ const PAST_FORMS = {
   "nos relajamos",
   "os relajasteis",
   "se relajaron"
+ ],
+ "matricularse": [
+  "me matriculé",
+  "te matriculaste",
+  "se matriculó",
+  "nos matriculamos",
+  "os matriculasteis",
+  "se matricularon"
+ ],
+ "descubrir": [
+  "descubrí",
+  "descubriste",
+  "descubrió",
+  "descubrimos",
+  "descubristeis",
+  "descubrieron"
+ ],
+ "guardar": [
+  "guardé",
+  "guardaste",
+  "guardó",
+  "guardamos",
+  "guardasteis",
+  "guardaron"
+ ],
+ "navegar": [
+  "navegué",
+  "navegaste",
+  "navegó",
+  "navegamos",
+  "navegasteis",
+  "navegaron"
+ ],
+ "usar": [
+  "usé",
+  "usaste",
+  "usó",
+  "usamos",
+  "usasteis",
+  "usaron"
+ ],
+ "destapar": [
+  "destapé",
+  "destapaste",
+  "destapó",
+  "destapamos",
+  "destapasteis",
+  "destaparon"
  ],
  "reservar": [
   "reservé",
