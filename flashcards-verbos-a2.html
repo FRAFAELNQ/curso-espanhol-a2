@@ -942,18 +942,6 @@ const verbs = [
   { word: "aparcar", meaning: "",sticker: "🅿️",groupKey: "ar", forms: ["aparco","aparcas","aparca","aparcamos","aparcáis","aparcan"], noteKey: "publicarNote" },
   { word: "negociar", meaning: "",sticker: "🤝",groupKey: "ar", forms: ["negocio","negocias","negocia","negociamos","negociáis","negocian"], noteKey: "sameHablar" },
   { word: "relajarse", meaning: "",sticker: "😌",groupKey: "ar-refl", forms: ["me relajo","te relajas","se relaja","nos relajamos","os relajáis","se relajan"], noteKey: "reflexive" },
-  { word: "doler", meaning: "",sticker: "🤕",groupKey: "oue", forms: ["duelo","dueles","duele","dolemos","doléis","duelen"], noteKey: "sameComprobar" },
-  { word: "combatir", meaning: "",sticker: "🥊",groupKey: "ir", forms: ["combato","combates","combate","combatimos","combatís","combaten"], noteKey: "sameSubir" },
-  { word: "nadar", meaning: "",sticker: "🏊",groupKey: "ar", forms: ["nado","nadas","nada","nadamos","nadáis","nadan"], noteKey: "sameHablar" },
-  { word: "remar", meaning: "",sticker: "🚣",groupKey: "ar", forms: ["remo","remas","rema","remamos","remáis","reman"], noteKey: "sameHablar" },
-  { word: "patinar", meaning: "",sticker: "⛸️",groupKey: "ar", forms: ["patino","patinas","patina","patinamos","patináis","patinan"], noteKey: "sameHablar" },
-  { word: "boxear", meaning: "",sticker: "🥊",groupKey: "ar", forms: ["boxeo","boxeas","boxea","boxeamos","boxeáis","boxean"], noteKey: "sameHablar" },
-  { word: "hidratar", meaning: "",sticker: "💧",groupKey: "ar", forms: ["hidrato","hidratas","hidrata","hidratamos","hidratáis","hidratan"], noteKey: "sameHablar" },
-  { word: "estirar", meaning: "",sticker: "🤸",groupKey: "ar", forms: ["estiro","estiras","estira","estiramos","estiráis","estiran"], noteKey: "sameHablar" },
-  { word: "peinar", meaning: "",sticker: "💇",groupKey: "ar", forms: ["peino","peinas","peina","peinamos","peináis","peinan"], noteKey: "sameHablar" },
-  { word: "emborracharse", meaning: "",sticker: "🍷",groupKey: "ar-refl", forms: ["me emborracho","te emborrachas","se emborracha","nos emborrachamos","os emborracháis","se emborrachan"], noteKey: "reflexive" },
-  { word: "descansar", meaning: "",sticker: "🛌",groupKey: "ar", forms: ["descanso","descansas","descansa","descansamos","descansáis","descansan"], noteKey: "sameHablar" },
-  { word: "cuidarse", meaning: "",sticker: "🩺",groupKey: "ar-refl", forms: ["me cuido","te cuidas","se cuida","nos cuidamos","os cuidáis","se cuidan"], noteKey: "reflexive" },
   { word: "mojarse", meaning: "",sticker: "🌧️",groupKey: "ar-refl", forms: ["me mojo","te mojas","se moja","nos mojamos","os mojáis","se mojan"], noteKey: "reflexive" },
   { word: "montar", meaning: "",sticker: "🐴",groupKey: "ar", forms: ["monto","montas","monta","montamos","montáis","montan"], noteKey: "sameHablar" },
   { word: "plantar", meaning: "",sticker: "🌳",groupKey: "ar", forms: ["planto","plantas","planta","plantamos","plantáis","plantan"], noteKey: "sameHablar" },
@@ -1058,6 +1046,12 @@ const verbs = [
   { word: "mantener", meaning: "",sticker: "🤝",groupKey: "mix-eie", forms: ["mantengo","mantienes","mantiene","mantenemos","mantenéis","mantienen"], noteKey: "mantenerNote" },
   { word: "colaborar", meaning: "",sticker: "🧩",groupKey: "ar", forms: ["colaboro","colaboras","colabora","colaboramos","colaboráis","colaboran"], noteKey: "sameHablar" },
   { word: "regresar", meaning: "",sticker: "🔙",groupKey: "ar", forms: ["regreso","regresas","regresa","regresamos","regresáis","regresan"], noteKey: "sameHablar" }
+  { word: "emocionarse", meaning: "", sticker: "💖", groupKey: "ar-refl", forms: ["me emociono", "te emocionas", "se emociona", "nos emocionamos", "os emocionáis", "se emocionan"], noteKey: "reflexive" },
+  { word: "bostezar", meaning: "", sticker: "🥱", groupKey: "ar", forms: ["bostezo", "bostezas", "bosteza", "bostezamos", "bostezáis", "bostezan"], noteKey: "llegarNote" },
+  { word: "golpear", meaning: "", sticker: "👊", groupKey: "ar", forms: ["golpeo", "golpeas", "golpea", "golpeamos", "golpeáis", "golpean"], noteKey: "sameHablar" },
+  { word: "disfrazarse", meaning: "", sticker: "🎭", groupKey: "ar-refl", forms: ["me disfrazo", "te disfrazas", "se disfraza", "nos disfrazamos", "os disfrazáis", "se disfrazan"], noteKey: "llegarNote" },
+  { word: "sorprenderse", meaning: "", sticker: "😲", groupKey: "er-refl", forms: ["me sorprendo", "te sorprendes", "se sorprende", "nos sorprendemos", "os sorprendéis", "se sorprenden"], noteKey: "sameComer" },
+  { word: "preocuparse", meaning: "", sticker: "😟", groupKey: "ar-refl", forms: ["me preocupo", "te preocupas", "se preocupa", "nos preocupamos", "os preocupáis", "se preocupan"], noteKey: "reflexive" },
 ];
 
 function gTxt(key) { return GROUPS[key][lang]; }
@@ -1224,18 +1218,6 @@ const MEAN = {
   "aparcar": { pt: "estacionar", en: "to park" },
   "negociar": { pt: "negociar", en: "to negotiate" },
   "relajarse": { pt: "relaxar-se", en: "to relax" },
-  "doler": { pt: "doer", en: "to hurt / ache" },
-  "combatir": { pt: "combater", en: "to fight / combat" },
-  "nadar": { pt: "nadar", en: "to swim" },
-  "remar": { pt: "remar", en: "to row" },
-  "patinar": { pt: "patinar", en: "to skate" },
-  "boxear": { pt: "boxear", en: "to box" },
-  "hidratar": { pt: "hidratar", en: "to hydrate" },
-  "estirar": { pt: "esticar / alongar", en: "to stretch" },
-  "peinar": { pt: "pentear", en: "to comb" },
-  "emborracharse": { pt: "embriagar-se", en: "to get drunk" },
-  "descansar": { pt: "descansar", en: "to rest" },
-  "cuidarse": { pt: "cuidar-se", en: "to take care of oneself" },
   "mojarse": { pt: "molhar-se", en: "to get wet" },
   "montar": { pt: "montar / andar de", en: "to ride / to set up" },
   "plantar": { pt: "plantar", en: "to plant" },
@@ -1339,7 +1321,13 @@ const MEAN = {
   "crecer": { pt: "crescer", en: "to grow / to grow up" },
   "mantener": { pt: "manter", en: "to keep / to maintain" },
   "colaborar": { pt: "colaborar", en: "to collaborate" },
-  "regresar": { pt: "regressar / voltar", en: "to return / to go back" }
+  "regresar": { pt: "regressar / voltar", en: "to return / to go back" },
+  "emocionarse": { pt: "emocionar-se", en: "to be moved" },
+  "bostezar": { pt: "bocejar", en: "to yawn" },
+  "golpear": { pt: "golpear / bater", en: "to hit / to knock" },
+  "disfrazarse": { pt: "fantasiar-se", en: "to dress up" },
+  "sorprenderse": { pt: "surpreender-se", en: "to be surprised" },
+  "preocuparse": { pt: "preocupar-se", en: "to worry" }
 };
 
 function mTxt(v) {
@@ -1522,102 +1510,6 @@ const PAST_FORMS = {
   "nos relajamos",
   "os relajasteis",
   "se relajaron"
- ],
- "doler": [
-  "dolí",
-  "doliste",
-  "dolió",
-  "dolimos",
-  "dolisteis",
-  "dolieron"
- ],
- "combatir": [
-  "combatí",
-  "combatiste",
-  "combatió",
-  "combatimos",
-  "combatisteis",
-  "combatieron"
- ],
- "nadar": [
-  "nadé",
-  "nadaste",
-  "nadó",
-  "nadamos",
-  "nadasteis",
-  "nadaron"
- ],
- "remar": [
-  "remé",
-  "remaste",
-  "remó",
-  "remamos",
-  "remasteis",
-  "remaron"
- ],
- "patinar": [
-  "patiné",
-  "patinaste",
-  "patinó",
-  "patinamos",
-  "patinasteis",
-  "patinaron"
- ],
- "boxear": [
-  "boxeé",
-  "boxeaste",
-  "boxeó",
-  "boxeamos",
-  "boxeasteis",
-  "boxearon"
- ],
- "hidratar": [
-  "hidraté",
-  "hidrataste",
-  "hidrató",
-  "hidratamos",
-  "hidratasteis",
-  "hidrataron"
- ],
- "estirar": [
-  "estiré",
-  "estiraste",
-  "estiró",
-  "estiramos",
-  "estirasteis",
-  "estiraron"
- ],
- "peinar": [
-  "peiné",
-  "peinaste",
-  "peinó",
-  "peinamos",
-  "peinasteis",
-  "peinaron"
- ],
- "emborracharse": [
-  "me emborraché",
-  "te emborrachaste",
-  "se emborrachó",
-  "nos emborrachamos",
-  "os emborrachasteis",
-  "se emborracharon"
- ],
- "descansar": [
-  "descansé",
-  "descansaste",
-  "descansó",
-  "descansamos",
-  "descansasteis",
-  "descansaron"
- ],
- "cuidarse": [
-  "me cuidé",
-  "te cuidaste",
-  "se cuidó",
-  "nos cuidamos",
-  "os cuidasteis",
-  "se cuidaron"
  ],
  "mojarse": [
   "me mojé",
@@ -3594,6 +3486,54 @@ const PAST_FORMS = {
   "regresamos",
   "regresasteis",
   "regresaron"
+ ],
+ "emocionarse": [
+  "me emocioné",
+  "te emocionaste",
+  "se emocionó",
+  "nos emocionamos",
+  "os emocionasteis",
+  "se emocionaron"
+ ],
+ "bostezar": [
+  "bostecé",
+  "bostezaste",
+  "bostezó",
+  "bostezamos",
+  "bostezasteis",
+  "bostezaron"
+ ],
+ "golpear": [
+  "golpeé",
+  "golpeaste",
+  "golpeó",
+  "golpeamos",
+  "golpeasteis",
+  "golpearon"
+ ],
+ "disfrazarse": [
+  "me disfracé",
+  "te disfrazaste",
+  "se disfrazó",
+  "nos disfrazamos",
+  "os disfrazasteis",
+  "se disfrazaron"
+ ],
+ "sorprenderse": [
+  "me sorprendí",
+  "te sorprendiste",
+  "se sorprendió",
+  "nos sorprendimos",
+  "os sorprendisteis",
+  "se sorprendieron"
+ ],
+ "preocuparse": [
+  "me preocupé",
+  "te preocupaste",
+  "se preocupó",
+  "nos preocupamos"
+  "os preocupasteis",
+  "se preocuparon"
  ],
  "decir": [
   "dije",
