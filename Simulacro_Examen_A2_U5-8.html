@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#080a18" name="theme-color"/>
+<title>Simulacro de examen A2 · Unidades 5 a 8</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#080a18;--card:#171d38;--text:#f8f9ff;--muted:#b8c0dd;
+  --pink:#ff5ca8;--purple:#a56cff;--turq:#37e6d4;--yellow:#ffd34e;
+  --blue:#42a5ff;--soft:#252e50;--border:#2d385e;--ok:#4be59a;--bad:#ff6b7c;--header-border:#48598d;--header-start:#172c6c;--header-mid:#49237f;--header-end:#741c58;--header-text:#fff;--header-shadow:rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 0,#1d2b66,transparent 38%),radial-gradient(circle at 90% 0,#5a174d,transparent 35%),var(--bg);background-attachment:fixed;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+.container{max-width:1100px;margin:auto;padding:22px 16px 60px}
+header{text-align:center;padding:26px 20px;margin-bottom:6px;border-radius:22px;border:1px solid var(--header-border);background:linear-gradient(135deg,var(--header-start),var(--header-mid) 52%,var(--header-end));box-shadow:0 18px 50px var(--header-shadow);transition:background .2s ease,border-color .2s ease,color .2s ease}
+.badge{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:.82rem}
+h1{margin:10px 0 4px;font-size:clamp(1.8rem,5vw,3rem);color:var(--header-text)}
+.subtitle{color:var(--header-text);opacity:.92}
+section{display:none;padding-top:22px;scroll-margin-top:66px}
+section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 7px 22px color-mix(in srgb,var(--purple) 10%,transparent)}
+.card h3{margin-top:0}
+.color-title{font-size:1.25rem;font-weight:900}
+.pink{color:var(--pink)}.purple{color:var(--purple)}.turq{color:var(--turq)}.blue{color:var(--blue)}.yellow{color:var(--yellow)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:#202a4c;color:#cdbdff}
+.verb-card{margin-bottom:16px}
+.verb-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.verb{font-size:1.45rem;font-weight:900;color:var(--pink)}
+.tag{font-size:.78rem;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--soft);color:#cdbdff}
+.speak{border:0;background:var(--soft);border-radius:10px;padding:7px 10px;cursor:pointer}
+.example{border-left:4px solid var(--turq);padding:9px 12px;background:color-mix(in srgb,var(--turq) 8%,var(--card));border-radius:0 12px 12px 0;margin:9px 0}
+.note{font-size:.9rem;color:var(--muted)}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.choice-grid{grid-template-columns:1fr}}
+.choice{padding:12px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;cursor:pointer;text-align:center;font-weight:700;font-size:1rem;transition:0.2s}
+.choice:hover{border-color:var(--turq)}
+.choice:disabled{cursor:default}
+.choice.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card));color:var(--ok)}
+.choice.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));color:var(--bad)}
+.feedback{margin-top:12px;font-weight:800;padding:12px;border-radius:10px;display:none}
+.feedback.ok{display:block;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid var(--ok)}
+.feedback.bad{display:block;color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid var(--bad)}
+.quiz-result{margin-top:14px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--card);font-weight:800}
+.result-main{font-size:1.05rem}
+.result-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.result-stats span{padding:6px 9px;border-radius:999px;background:var(--soft);font-size:.85rem}
+.result-ok{color:var(--ok)}.result-bad{color:var(--bad)}.result-warn{color:var(--yellow)}
+.example.sayable{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.example.sayable .example-audio{flex:0 0 auto}
+
+details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin:9px 0}
+summary{cursor:pointer;font-weight:800}
+.progress{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:12px;border:1px solid var(--border)}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple),var(--turq));transition:width .3s ease}
+.small{font-size:.88rem;color:var(--muted)}
+.example.sayable{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.example.sayable .speak{flex:0 0 auto;font-size:1.05rem}
+.sound-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.speak:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.speak[aria-pressed="true"]{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff}
+footer{text-align:center;color:var(--muted);padding-top:30px;font-size:.82rem}
+/* Desktop compacto / janela dividida: evita que o grupo de velocidade invada o botão central. */
+@media (min-width:601px) and (max-width:1050px){
+  .header-controls{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:8px;
+  }
+  .header-controls .home-link{
+    min-width:0;
+    max-width:210px;
+    padding:0 12px;
+    font-size:.88rem;
+  }
+  .header-controls .speed-control{
+    min-width:0;
+    gap:5px;
+    justify-self:end;
+  }
+  .speed-btn{
+    min-width:64px;
+    padding:0 8px;
+    font-size:.78rem;
+  }
+}
+
+@media (min-width:601px) and (max-width:780px){
+}
+@media(max-width:600px){
+  .container{padding:14px 10px 45px}
+  th,td{padding:8px;font-size:.9rem}
+  .card{padding:15px}
+}
+
+
+.table-wrap{overflow-x:auto;border-radius:16px}
+.table-wrap table{min-width:520px}
+.mini-grid{display:flex;flex-direction:column;gap:14px}
+.mini-grid .verb-card{min-width:0}
+.mini-grid .verb-card{margin-bottom:0}
+/* Verbos trabajados: misma distribución visual del Modelo Mestre. */
+#verbos .mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+#verbos .mini-grid .verb-card{min-width:0;height:100%;box-sizing:border-box}
+@media(max-width:1050px){#verbos .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#verbos .mini-grid{grid-template-columns:minmax(0,1fr)}}
+.form-big{font-size:1.25rem;font-weight:900;color:var(--turq);margin:10px 0 4px}
+ul.clean{margin:8px 0;padding-left:20px}ul.clean li{margin:5px 0}
+
+.mini-forms{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.mini-forms div{flex:1 1 90px;background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:7px 9px;text-align:center}
+.mini-forms small{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase}
+.mini-forms b{font-size:1.05rem;color:var(--turq)}
+
+
+/* === Template Mestre A2 — interfaz estable === */
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f3ff;--card:#ffffff;--text:#1b2340;--muted:#5e6780;--soft:#e9e6f8;--border:#cfd1ea;--header-border:#aeb8df;--header-start:#dfe9ff;--header-mid:#eadfff;--header-end:#ffe0ef;--header-text:#1b2340;--header-shadow:rgba(73,55,128,.18);--blue:#397fdb;--purple:#7856d9;--turq:#159f93;--yellow:#c58d00}
+:root[data-theme="light"] .pink{color:#c52f76}:root[data-theme="light"] .purple{color:#6840bf}:root[data-theme="light"] .turq{color:#087f78}:root[data-theme="light"] .yellow{color:#946600}:root[data-theme="light"] .blue{color:#2f6fc4}
+body{transition:background .2s ease,color .2s ease}
+header{border-color:var(--header-border);background:linear-gradient(135deg,var(--header-start),var(--header-mid) 52%,var(--header-end));box-shadow:0 18px 50px var(--header-shadow)}
+header h1{color:var(--header-text)}
+header .subtitle{color:var(--header-text);opacity:.88}
+.badge{color:var(--header-text);background:color-mix(in srgb,var(--purple) 12%,transparent);border:1px solid color-mix(in srgb,var(--purple) 22%,transparent)}
+.theme-toggle,.home-link,.speed-btn{background:#ffffff;color:var(--text);border-color:#c7cbe4;box-shadow:0 3px 10px rgba(70,58,125,.08)}
+.theme-toggle:hover,.home-link:hover,.speed-btn:hover{border-color:var(--turq);box-shadow:0 4px 12px rgba(21,159,147,.14)}
+.tab-nav button{background:#ffffff;color:var(--text);border-color:#c9cce5;box-shadow:0 2px 7px rgba(70,58,125,.06)}
+.tab-nav button:hover{background:#f6f4ff;border-color:var(--turq);box-shadow:0 0 0 1px rgba(21,159,147,.18)}
+.sticky-shell{background:color-mix(in srgb,#ffffff 88%,var(--soft));border-color:#c9cce5;box-shadow:0 10px 28px rgba(87,70,145,.12)}
+.card{box-shadow:0 7px 22px rgba(87,70,145,.08)}
+.sticky-shell{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:color-mix(in srgb,var(--bg) 96%,transparent);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:7px 8px;
+  box-shadow:0 10px 28px color-mix(in srgb,var(--purple) 14%,transparent);
+  margin:8px 0 0;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+/* Controles no cabeçalho e NÃO acompanham a rolagem.
+   Inicio permanece centrado · Velocidad fica à direita. */
+.header-controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:10px;
+  width:100%;
+  margin:14px auto 0;
+}
+.header-controls .home-link{grid-column:2;justify-self:center}
+.header-controls .speed-control{grid-column:3;justify-self:end}
+.theme-toggle,.speed-control,.home-link{border:1px solid var(--border);background:var(--card);color:var(--text)}
+.theme-toggle{
+  flex:0 0 auto;height:38px;min-width:72px;border-radius:999px;padding:0 11px;
+  display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;font-size:.92rem;
+}
+.theme-toggle:hover,.home-link:hover,.speed-btn:hover{border-color:var(--turq)}
+.home-link{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:38px;
+  padding:0 14px;border-radius:12px;text-decoration:none;font-weight:850;position:relative;white-space:nowrap;
+}
+
+.speed-control{flex:0 0 auto;height:38px;display:flex;align-items:center;gap:6px;background:transparent;border:0}
+.speed-label{display:none}
+.speed-btn{
+  flex:0 0 auto;height:40px;min-width:78px;padding:0 11px;border:1px solid var(--border);
+  border-radius:999px;background:var(--card);color:var(--text);font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.speed-btn.active{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-color:transparent}
+/* Menu principal: uma única linha, fixa durante a rolagem. */
+.sticky-shell{display:flex;align-items:center;gap:7px}
+.sticky-shell > .theme-toggle{flex:0 0 40px;width:40px;min-width:40px;height:40px;padding:0;border-radius:12px}
+.sticky-shell > .tab-nav{flex:1;min-width:0}
+.tab-nav{
+  display:flex;flex-wrap:nowrap;gap:7px;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;
+  padding:0;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  touch-action:pan-x;
+}
+.tab-nav button{
+  flex:0 0 118px;width:118px;min-width:118px;height:40px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);border-radius:12px;cursor:pointer;font-weight:800;
+  font-size:.84rem;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:4px;
+  transition:transform .15s ease,border-color .15s ease,background .15s ease;touch-action:manipulation;
+}
+.tab-nav button:hover{border-color:var(--turq);box-shadow:0 0 0 1px color-mix(in srgb,var(--turq) 22%,transparent)}
+.tab-nav button:focus-visible,.speed-btn:focus-visible,.theme-toggle:focus-visible,.home-link:focus-visible{outline:3px solid var(--yellow);outline-offset:0}
+.tab-nav button.active{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-color:transparent}
+/* Navegação e controles — ajuste final para mobile */
+.home-nav{display:flex;justify-content:center;align-items:center;margin:22px 0 0}
+.home-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);text-decoration:none;font-weight:850;white-space:nowrap;transition:transform .15s ease,border-color .15s ease,background .2s ease}
+.home-nav a:hover{transform:translateY(-1px);border-color:var(--turq)}
+.home-nav a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.home-nav .bottom-home{height:40px;min-height:40px;padding:0 14px;border-radius:12px;font-weight:850}
+
+@media(max-width:600px){
+  .sticky-shell{padding:6px 7px;border-radius:14px;margin-top:7px}
+  .tab-nav{gap:6px}
+  .tab-nav button{flex-basis:112px;width:112px;min-width:112px;height:38px;font-size:.80rem}
+
+  /* Controles: Inicio al centro · Velocidad à direita */
+  .header-controls{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:6px;
+    margin-top:12px;
+    overflow:visible;
+  }
+  .header-controls .home-link{grid-column:2;justify-self:center;height:40px;min-width:0;padding:0 8px;font-size:.88rem}
+  .header-controls .speed-control{grid-column:3;justify-self:end}
+  .speed-control{height:40px;gap:3px;min-width:0;justify-content:flex-end}
+  .header-controls .speed-btn{height:36px;width:36px;min-width:36px;padding:0;border-radius:10px;font-size:0;line-height:1}
+  .header-controls .speed-btn[data-rate="0.58"]::before{content:"🐢";font-size:1rem}
+  .header-controls .speed-btn[data-rate="0.88"]::before{content:"▶";font-size:.88rem}
+  .header-controls .speed-btn[data-rate="1.12"]::before{content:"⚡";font-size:1rem}
+  .speed-label{display:none}
+
+  /* O menu permanece fixo, mas ocupa apenas uma linha horizontal */
+  .tab-nav{touch-action:pan-x;overscroll-behavior-x:contain}
+}
+@media(max-width:380px){
+  .sticky-shell > .theme-toggle{width:38px;min-width:38px;height:38px}
+  .header-controls{gap:5px}
+  .header-controls .home-link{font-size:.82rem;padding:0 6px}
+  .speed-control{gap:2px}
+  .header-controls .speed-btn{width:34px;min-width:34px;height:34px}
+  .header-controls .speed-btn[data-rate="0.58"]::before,.header-controls .speed-btn[data-rate="1.12"]::before{font-size:.9rem}
+  .header-controls .speed-btn[data-rate="0.88"]::before{font-size:.8rem}
+  .tab-nav button{flex-basis:108px;width:108px;min-width:108px;font-size:.78rem}
+}
+
+
+/* === Correção final: controles responsivos em janela PC dividida === */
+@media (min-width:601px) and (max-width:1050px){
+  .header-controls{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:14px;
+  }
+  .header-controls .home-link{
+    justify-self:center;
+    max-width:190px;
+    min-width:0;
+    padding:0 11px;
+    font-size:.86rem;
+  }
+  .header-controls .speed-control{
+    justify-self:end;
+    min-width:0;
+    gap:5px;
+  }
+  .header-controls .speed-btn{
+    width:64px;
+    min-width:64px;
+    max-width:64px;
+    padding:0 5px;
+    font-size:.76rem;
+  }
+}
+@media (min-width:601px) and (max-width:780px){
+  .header-controls{gap:10px}
+  .header-controls .home-link{max-width:175px;font-size:.82rem;padding:0 8px}
+  .header-controls .speed-control{gap:3px}
+  .header-controls .speed-btn{width:58px;min-width:58px;max-width:58px;font-size:.70rem;padding:0 3px}
+}
+
+/* === Estrutura definitiva: cabeçalho, velocidade e navegação separados === */
+.header-controls{display:none !important}
+.header-home{display:flex;justify-content:center;align-items:center;margin:14px auto 0;width:100%}
+.header-home .home-link{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:12px;text-decoration:none;font-weight:850;white-space:nowrap}
+.audio-controls{display:flex;justify-content:center;align-items:center;width:100%;margin:8px 0 8px}
+.audio-controls .speed-control{display:flex;align-items:center;justify-content:center;gap:7px;height:auto;min-width:0}
+.audio-controls .speed-btn{flex:0 0 auto;height:40px;min-width:78px;padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);font-weight:800;cursor:pointer;white-space:nowrap}
+.audio-controls .speed-btn.active{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-color:transparent}
+.audio-controls .speed-btn:hover{border-color:var(--turq)}
+@media (max-width:600px){
+  .header-home{margin-top:12px}
+  .header-home .home-link{height:40px;padding:0 14px;font-size:.9rem}
+  .audio-controls{margin:7px 0 7px}
+  .audio-controls .speed-control{gap:5px;width:100%;justify-content:center}
+  .audio-controls .speed-btn{height:38px;min-width:0;width:auto;padding:0 11px;font-size:.82rem}
+}
+@media (max-width:380px){
+  .audio-controls .speed-control{gap:4px}
+  .audio-controls .speed-btn{height:36px;padding:0 9px;font-size:.78rem}
+}
+
+/* Áudio das formas de conjugação — versão completa */
+.mini-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.mini-forms .mini-form-item{display:grid;grid-template-columns:1fr auto;grid-template-areas:"label audio" "form audio";align-items:center;gap:2px 8px;background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:9px 10px;text-align:left}
+.mini-forms .mini-form-item small{grid-area:label;text-transform:none}
+.mini-forms .mini-form-item b{grid-area:form;font-size:1.05rem;color:var(--turq)}
+.mini-forms .mini-form-item .form-audio{grid-area:audio;align-self:center;padding:6px 8px;border-radius:9px}
+.verb-card td .form-audio{margin-left:6px;padding:4px 7px;border-radius:8px;font-size:.9rem;vertical-align:middle}
+.verb-card .example .example-audio{margin-left:6px;padding:5px 8px;border-radius:9px;vertical-align:middle}
+.form-big .form-audio{margin-left:6px;padding:5px 8px;border-radius:9px;vertical-align:middle}
+@media (max-width:640px){
+  .mini-forms{grid-template-columns:1fr}
+  .mini-forms .mini-form-item{padding:8px 9px}
+}
+
+
+.verb-structure-guide{margin:14px 0 18px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--soft);color:var(--text);font-size:.94rem;line-height:1.55}
+.verb-subtitle{margin:12px 0 8px;font-weight:800;color:var(--text);font-size:.9rem;letter-spacing:.01em}
+.example-label{margin:12px 0 5px;font-weight:800;color:var(--text);font-size:.88rem}
+.flashcard-link{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;padding:7px 10px;border-radius:10px;border:1px solid var(--border);background:var(--soft);color:var(--turq);text-decoration:none;font-weight:800;font-size:.82rem}
+.flashcard-link:hover{transform:translateY(-1px)}
+.verb-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+
+
+/* === Ajuste definitivo de Verbos === */
+#verbos .verb-card{width:100%;margin:0 0 16px}
+#verbos .conj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+#verbos .conj-item{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:10px 11px;min-width:0}
+#verbos .conj-person{font-size:.78rem;font-weight:800;color:var(--muted);margin-bottom:5px;line-height:1.3}
+#verbos .conj-form{font-size:1.08rem;font-weight:900;color:var(--turq);display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+#verbos .conj-form .form-audio{margin-left:auto}
+#verbos .mini-forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+#verbos .mini-forms .mini-form-item{min-width:0;background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:10px 11px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"person audio" "form audio";align-items:center;gap:4px 8px}
+#verbos .mini-forms .mini-form-item small{grid-area:person;margin:0;text-align:left}
+#verbos .mini-forms .mini-form-item b{grid-area:form;text-align:left}
+#verbos .mini-forms .mini-form-item .form-audio{grid-area:audio;align-self:center;margin:0}
+@media(max-width:780px){#verbos .conj-grid,#verbos .mini-forms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#verbos .conj-grid,#verbos .mini-forms{grid-template-columns:1fr}#verbos .conj-item,#verbos .mini-forms .mini-form-item{padding:9px 10px}}
+
+/* === Áudio mais robusto para os exercícios === */
+.quiz-audio{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:42px;height:38px;border:1px solid var(--border);border-radius:10px;background:var(--soft);cursor:pointer}
+.quiz-audio:hover{border-color:var(--turq);transform:translateY(-1px)}
+.quiz-question{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.quiz-question p{flex:1;min-width:0;margin:8px 0}.quiz-question .question-audio{white-space:nowrap;font-weight:800}
+.quiz-option{display:flex;align-items:stretch;gap:6px;min-width:0}
+.quiz-option .choice{flex:1;min-width:0}
+.quiz-audio{flex:0 0 auto;padding:7px 10px;color:var(--text);background:var(--soft);border:1px solid var(--border);border-radius:10px;cursor:pointer}
+.quiz-audio:hover{border-color:var(--turq)}
+
+
+
+/* Aula 01/10: componentes específicos de la lección, sin alterar el Modelo Mestre */
+.pending{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--yellow) 9%,var(--card));border:1px solid color-mix(in srgb,var(--yellow) 35%,var(--border))}
+.activity-list p{margin:10px 0}
+#vocab .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+#vocab .card{min-width:0;overflow:hidden}
+#vocab .table-wrap{width:100%;min-width:0;overflow-x:visible}
+#vocab .table-wrap .num-table{width:100%;min-width:0;table-layout:fixed}
+#vocab .num-table td{padding:7px 10px}
+#vocab .num-table td.n{width:64px;white-space:nowrap;font-weight:900;color:var(--yellow);font-variant-numeric:tabular-nums}
+#vocab .num-table td:not(.n){overflow-wrap:anywhere;word-break:normal}
+#vocab .color-title{margin-bottom:10px}
+@media(max-width:700px){#vocab .grid{grid-template-columns:1fr}#vocab .num-table td{padding:7px 8px}#vocab .num-table td.n{width:52px}}
+@media(max-width:420px){#vocab .card{padding:12px}#vocab .num-table td{padding:7px 5px;font-size:.88rem}#vocab .num-table td.n{width:44px}}
+
+
+/* Miles y millones: misma presentación tabular que Centenas, con columna numérica automática */
+#vocab .miles-table{width:100%;min-width:0;table-layout:auto;border-collapse:collapse}
+#vocab .miles-table tr{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:18px;align-items:center}
+#vocab .miles-table td{display:block;box-sizing:border-box;min-width:0;width:auto;vertical-align:middle;padding:7px 10px}
+/* Sobrescreve a largura fixa genérica de .num-table: a coluna numérica deve crescer conforme a cifra. */
+#vocab .miles-table.num-table td.n{width:max-content;min-width:max-content;max-width:none;white-space:nowrap;padding-right:0;font-weight:900;color:var(--yellow);font-variant-numeric:tabular-nums}
+#vocab .miles-table td:not(.n){white-space:normal;overflow-wrap:anywhere;word-break:normal}
+#vocab .miles-table .vocab-speak{margin-left:7px}
+@media(max-width:700px){#vocab .miles-table tr{column-gap:14px}#vocab .miles-table td{padding:7px 8px}}
+@media(max-width:420px){#vocab .miles-table tr{column-gap:10px}#vocab .miles-table td{padding:7px 5px;font-size:.88rem}#vocab .miles-table.num-table td.n{width:max-content;min-width:max-content;padding-right:0}#vocab .miles-table .vocab-speak{margin-left:4px}}
+
+/* Audio compacto del vocabulario: icono junto a cada número/expresión */
+#vocab .vocab-speak{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:7px;padding:4px 7px;min-width:30px;min-height:28px;border:0;border-radius:9px;background:var(--button, #263154);color:var(--text);cursor:pointer;font-size:.9rem;line-height:1}
+#vocab .vocab-speak:hover{filter:brightness(1.18)}
+#vocab .num-table td:not(.n){overflow-wrap:anywhere}
+@media(max-width:420px){#vocab .vocab-speak{margin-left:4px;padding:3px 5px;min-width:27px;min-height:26px}}
+
+
+/* Botones de Flashcards: patrón del Modelo Mestre 30/09/2026 */
+.flashcard-link{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;padding:7px 10px;border-radius:10px;border:1px solid var(--border);background:var(--soft);color:var(--turq);text-decoration:none;font-weight:800;font-size:.82rem}
+.flashcard-link:hover{transform:translateY(-1px)}
+.verb-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+</style>
+<style id="verb-audio-only-addition">
+#verbos .speak-inline{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:30px;margin-left:6px;padding:4px 8px;border:0;border-radius:10px;background:#263154;color:#fff;cursor:pointer;vertical-align:middle;font-size:14px;}
+#verbos td .speak-inline{min-width:26px;min-height:25px;padding:2px 5px;margin-left:4px;}
+#verbos .speak-inline:focus-visible{outline:2px solid #32e4d0;outline-offset:2px;}
+
+/* Ejercicios: interacción alineada con el Modelo Mestre del 30/09/2026 */
+.quiz-all{display:grid;gap:12px}
+.quiz-question{border:1px solid var(--border,#303b63);border-radius:14px;padding:14px;background:rgba(30,40,72,.45)}
+.quiz-question-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.quiz-question-head p{margin:0;flex:1}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.quiz-option{display:flex;align-items:stretch;gap:6px;min-width:0}
+.quiz-option .choice{flex:1;min-width:0}
+.quiz-audio{flex:0 0 auto;border:0;border-radius:10px;padding:8px 10px;background:#252f52;color:inherit;cursor:pointer}
+.check-all{margin-top:12px;border:1px solid #394875;border-radius:10px;padding:10px 16px;background:#202b4c;color:inherit;font-weight:700;cursor:pointer}
+.quiz-result{margin-top:12px;border:1px solid var(--border,#303b63);border-radius:14px;padding:14px}
+.result-main{font-weight:800;margin-bottom:10px}.result-stats{display:flex;gap:8px;flex-wrap:wrap}
+.result-stats span{padding:8px 10px;border-radius:999px;background:#252f52;font-weight:700}
+.result-ok{color:#43e9a0}.result-bad{color:#ff5e83}.result-warn{color:#ffc857}
+.choice.selected{outline:2px solid #37d8d0}.choice.correct{border-color:#39d99a}.choice.wrong{border-color:#ff5e83}
+@media(max-width:700px){.choice-grid{grid-template-columns:1fr}}
+
+/* Correção de estrutura dos exercícios: enunciado, alternativas e feedback em blocos separados */
+.quiz-all{display:flex;flex-direction:column;gap:14px;min-width:0;width:100%}
+.quiz-question{display:block;min-width:0;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.quiz-question-head{display:flex;align-items:flex-start;gap:10px;width:100%;min-width:0}
+.quiz-question-head p{flex:1 1 auto;min-width:0;margin:8px 0;overflow-wrap:anywhere;word-break:normal}
+.quiz-question-head .quiz-audio{flex:0 0 auto}
+.quiz-question .choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;min-width:0;margin-top:12px}
+.quiz-question .quiz-option{display:flex;min-width:0;width:100%;max-width:100%}
+.quiz-question .choice{display:block;width:100%;min-width:0;max-width:100%;height:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;box-sizing:border-box}
+.quiz-question .feedback{width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+@media(max-width:760px){.quiz-question .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.quiz-question .choice-grid{grid-template-columns:minmax(0,1fr)}.quiz-question-head{gap:8px}.quiz-question .choice{padding:10px}}
+
+</style>
+<style>
+.tab-nav button{flex:0 0 auto;width:auto;min-width:108px;padding:0 14px}
+textarea.wr{width:100%;min-height:150px;background:var(--soft);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:12px;font:inherit;resize:vertical}
+.wc{font-size:.88rem;color:var(--muted);margin:6px 0}
+.reading{background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 16px;margin:10px 0}
+.reading p{margin:6px 0}
+.ad{background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:8px 0}
+.ad b.l{display:inline-block;background:var(--purple);color:#fff;border-radius:8px;padding:0 9px;margin-right:6px}
+.player{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}
+.pbtn{border:1px solid #394875;border-radius:10px;padding:10px 16px;background:#202b4c;color:inherit;font-weight:700;cursor:pointer}
+.pbtn:disabled{opacity:.45;cursor:not-allowed}
+.timer{font-size:2rem;font-weight:800;font-variant-numeric:tabular-nums;color:var(--yellow)}
+.phase{font-weight:700;color:var(--turq)}
+details.model{margin-top:10px;background:var(--soft);border:1px solid var(--border);border-radius:14px;padding:10px 14px}
+details.model summary{cursor:pointer;font-weight:700}
+.scorebox{font-size:1.1rem;font-weight:800;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<span class="badge">EOI · Español A2 · Preparación de la 2.ª prueba</span>
+<h1>Simulacro de examen — Unidades 5 a 8</h1>
+<div class="subtitle">Leer, escuchar, escribir y hablar, con la parte del libro A1 (unidad 9) y la oral individual</div>
+<div class="subtitle" style="font-size:.9rem;margin-top:6px">📅 Según el aviso de clase: pruebas el 10 y el 11 de diciembre (escrita y oral). Confirma el orden y la hora con la profesora.</div>
+<div class="header-home"><a aria-label="Volver al inicio del curso" class="home-link" href="index.html">🏠 Volver al inicio</a></div>
+</header>
+<div aria-label="Controles de velocidad de pronunciación" class="audio-controls"><div class="speed-control">
+<button aria-label="Velocidad lenta" class="speed-btn" data-rate="0.58" title="Velocidad lenta" type="button">🐢 Lento</button>
+<button aria-label="Velocidad normal" class="speed-btn active" data-rate="0.88" title="Velocidad normal" type="button">▶ Normal</button>
+<button aria-label="Velocidad rápida" class="speed-btn" data-rate="1.12" title="Velocidad rápida" type="button">⚡ Rápido</button>
+</div></div>
+<div aria-label="Navegación del simulacro" class="sticky-shell">
+<button aria-label="Cambiar al modo claro" aria-pressed="true" class="theme-toggle" title="Cambiar al modo claro" type="button">🌙</button>
+<div aria-label="Secciones del simulacro" class="tab-nav" role="tablist">
+<button aria-controls="guia" aria-selected="true" class="active" data-tab="guia" id="tab-guia" role="tab">🧭 Guía</button>
+<button aria-controls="leer" aria-selected="false" data-tab="leer" id="tab-leer" role="tab">📖 Leer</button>
+<button aria-controls="escuchar" aria-selected="false" data-tab="escuchar" id="tab-escuchar" role="tab">🎧 Escuchar</button>
+<button aria-controls="escribir" aria-selected="false" data-tab="escribir" id="tab-escribir" role="tab">✍️ Escribir</button>
+<button aria-controls="oral" aria-selected="false" data-tab="oral" id="tab-oral" role="tab">🗣️ Oral</button>
+<button aria-controls="uni" aria-selected="false" data-tab="uni" id="tab-uni" role="tab">🧩 Unidades 5-8 y A1</button>
+<button aria-controls="verb" aria-selected="false" data-tab="verb" id="tab-verb" role="tab">🔤 Verbos y errores</button>
+<button aria-controls="rep" aria-selected="false" data-tab="rep" id="tab-rep" role="tab">✅ Mini simulacro</button>
+</div></div>
+<section aria-labelledby="tab-guia" class="active" id="guia" role="tabpanel" tabindex="0"><div class="grid">
+<div class="card" style="grid-column:1/-1"><div class="color-title pink">🎓 Cómo es la 2.ª prueba (según la profesora)</div>
+<ul class="clean"><li><b>Prueba escrita:</b> tres partes — <b>comprensión de lectura</b>, <b>comprensión auditiva</b> y <b>expresión escrita</b>. Las dos primeras tienen <b>dos tareas</b>, como la última vez, pero con <b>más preguntas</b> y textos más largos. Los audios son reales y se entienden bien. Se hace en el salón de actos; la profesora recomienda estar abajo sobre las <b>16:50</b>.</li><li><b>Prueba oral (al día siguiente):</b> ahora <b>no hablas con un compañero</b>: hablas <b>solo sobre un tema</b>, cada persona con un tema distinto. Tienes <b>1 minuto</b> para leer y pensar y <b>de 2 a 3 minutos</b> para hablar. Con menos de 2 minutos no se puede evaluar. Entran dos alumnos a la vez: uno habla y el otro escucha. Se graba y también la evalúan otros profesores.</li><li>La parte escrita pesa más (la profesora habló de un <b>60 %</b> frente al 40 % de la primera prueba).</li><li>Los temas son los de las <b>unidades 5, 6, 7 y 8</b> y puedes usar <b>presente, pasado y futuro</b>: no importa en qué tiempo esté la pregunta.</li><li>Después del examen hay <b>una semana de clase</b> con materia nueva para el examen de certificado (opcional). Las notas se consultan en <b>Raíces</b>.</li></ul><p class="note">Esta página es material de práctica creado a partir de las fichas de clase. No son preguntas oficiales: confirma siempre los detalles con la profesora.</p></div>
+<div class="card" style="grid-column:1/-1"><div class="color-title turq">🗺️ Contenidos que repasamos</div><ul class="clean"><li><b>Unidad 5 · Comida y recetas:</b> comida familiar, pronombres de objeto directo (lo, la, los, las), imperativo con pronombres (córtalo, pélala), vocabulario de cocina, comida casera, callejera y basura.</li><li><b>Unidad 6 · Guía del ocio:</b> pretérito perfecto y pretérito indefinido, participios irregulares, marcadores de tiempo, valorar con <b>parecer</b>, <b>gustar</b> y <b>encantar</b>, frases con <b>¡Qué…!</b>.</li><li><b>Unidad 7 · Planes y futuro:</b> <b>ir a, pensar, querer</b> + infinitivo, marcadores de futuro, «Toda una vida», conectores <b>y, pero, además</b>, superlativo en <b>-ísimo</b>, <b>todavía no</b> y <b>ya</b>.</li><li><b>Unidad 8 · Salud y bienestar:</b> partes del cuerpo, <b>doler</b>, <b>tener</b> y <b>estar</b> con síntomas, consejos (<b>tienes que, debes, lo mejor es</b>), <b>ser</b> y <b>estar</b>, gestos y estados de ánimo, deportes, <b>fortalecer, mejorar, prevenir, combatir, corregir</b>.</li><li><b>Libro A1 · Unidad 9:</b> pretérito perfecto (haber + participio), cualidades y profesiones (<b>tiene que ser / hay que ser</b>), frecuencia y duración, «Mujeres valientes» y recetas.</li></ul></div>
+<div class="card" style="grid-column:1/-1"><div class="color-title yellow">🧭 Cómo usar esta página</div><ul class="clean"><li><b>📖 Leer</b> y <b>🎧 Escuchar</b>: hazlos como en el examen; en el audio solo hay dos escuchas.</li><li><b>✍️ Escribir</b>: escribe, cuenta las palabras y compara con la lista de control.</li><li><b>🗣️ Oral</b>: practica <b>solo</b> con el temporizador de 1 + 3 minutos y graba tu voz si quieres.</li><li><b>🧩 Unidades 5-8 y A1</b>: más de 100 preguntas por tema.</li><li><b>✅ Mini simulacro</b>: 20 preguntas mezcladas.</li></ul><p class="note">Los botones 🔊 leen el texto en voz alta. Si tu navegador no tiene voz en español, no sonarán.</p></div>
+<div class="card" style="grid-column:1/-1"><div class="color-title purple">💡 Consejos</div><ul class="clean"><li><b>Leer:</b> lee primero las preguntas y subraya palabras clave.</li><li><b>Escuchar:</b> primera escucha, idea general; segunda, números, horas y datos.</li><li><b>Escribir:</b> contesta a todos los puntos con frases cortas y correctas.</li><li><b>Oral:</b> habla seguido, da ejemplos, usa pasado, presente y futuro y cuenta una experiencia personal.</li></ul></div></div></section>
+<section aria-labelledby="tab-leer" id="leer" role="tabpanel" tabindex="0"><h2>📖 Comprensión de lectura</h2><p class="note">Tiempo orientativo: 30 minutos para las dos pruebas.</p>
+<div class="card"><h3>Prueba 1 · Planes de ocio en Madrid</h3><p>Lee los cuatro anuncios y elige el más adecuado para cada persona.</p>
+<div class="ad"><b class="l">A</b><b>Museo de Historia.</b> Entrada <b>gratis los domingos por la tarde</b>. Visitas guiadas a las cinco. Cierra los lunes.</div>
+<div class="ad"><b class="l">B</b><b>Clase de yoga para principiantes.</b> Sábados a las 11:00. Ejercicios de respiración y relajación. <b>12 € la clase.</b></div>
+<div class="ad"><b class="l">C</b><b>Ruta en bici por el parque.</b> Domingo a las 10:00. Salida en grupo, 20 km. Ideal para hacer deporte al aire libre con amigos. <b>8 €.</b></div>
+<div class="ad"><b class="l">D</b><b>Concierto de jazz.</b> Viernes y sábado a las 22:00. Música en directo y cena opcional. <b>20 €.</b></div>
+<div id="q-l1"></div></div>
+<div class="card" style="margin-top:14px"><h3>Prueba 2 · Un correo de Clara</h3>
+<div class="reading"><p><b>Asunto:</b> ¡Mi nueva vida más sana!</p>
+<p>Hola, Eva:</p>
+<p>¿Cómo estás? Yo estoy muy bien, pero hace unos meses no me encontraba nada bien: trabajaba demasiado, dormía poco y me dolía la espalda. Por eso este año he cambiado algunas cosas. Hace un mes empecé a ir a nadar dos veces por semana y ya me siento mucho mejor. También he dejado el café y ahora tomo infusiones con miel.</p>
+<p>La semana pasada fui al médico porque todavía me duele un poco la espalda. La doctora me dijo que debo dormir entre siete y ocho horas y que es bueno estirar el cuerpo cada mañana. Además, me recomendó hacer yoga, que va muy bien para mejorar la postura.</p>
+<p>El año que viene pienso apuntarme a yoga y, si tengo tiempo, voy a aprender a bucear. ¿Por qué no vienes conmigo a probar una clase? Seguro que te va a encantar.</p>
+<p>Un abrazo,<br>Clara</p></div>
+<div id="q-l2"></div></div></section>
+<section aria-labelledby="tab-escuchar" id="escuchar" role="tabpanel" tabindex="0"><h2>🎧 Comprensión auditiva</h2>
+<p class="note">Como en el examen, cada audio se escucha <b>dos veces</b>. El botón lee el texto con la voz de tu navegador; ajusta la velocidad arriba. No abras la transcripción hasta terminar.</p>
+<div class="card"><h3>Audio 1 · Un mensaje de voz sobre planes</h3><div class="player"><button class="pbtn" id="play1" onclick="playAudio(1)" type="button">▶ Escuchar</button><span class="small" id="pcount1">Escuchas: 0/2</span></div><div id="q-a1"></div><details class="model"><summary>📄 Ver la transcripción (después de responder)</summary><p>Hola, Pablo, soy Irene. Te llamo para contarte mis planes de diciembre. El viernes voy a ir al teatro con mi hermana; la obra empieza a las ocho. El sábado pienso levantarme tarde y después voy a comer con mis padres en un restaurante de la plaza Mayor. El domingo quiero ir a patinar en el parque, pero no sé si va a llover. Si quieres, puedes venir con nosotros. Llámame esta noche. Un beso.</p></details></div>
+<div class="card" style="margin-top:14px"><h3>Audio 2 · En la consulta del médico</h3><div class="player"><button class="pbtn" id="play2" onclick="playAudio(2)" type="button">▶ Escuchar</button><span class="small" id="pcount2">Escuchas: 0/2</span></div><div id="q-a2"></div><details class="model"><summary>📄 Ver la transcripción (después de responder)</summary><p>Buenos días, Lucas. ¿Qué te pasa? — Me duele mucho la garganta y estoy afónico desde ayer. Tengo tos y también me duele la cabeza. — ¿Tienes fiebre? — Ayer tuve treinta y ocho grados, pero hoy ya no tengo. — Es un resfriado. Debes beber mucha agua y tomar infusiones con miel y limón. Tienes que dormir entre siete y ocho horas y no debes salir sin bufanda. Si dentro de tres días sigues mal, vuelve a verme.</p></details></div>
+<div class="card" style="margin-top:14px"><h3>Audio 3 · La comida de Navidad en familia</h3><div class="player"><button class="pbtn" id="play3" onclick="playAudio(3)" type="button">▶ Escuchar</button><span class="small" id="pcount3">Escuchas: 0/2</span></div><div id="q-a3"></div><details class="model"><summary>📄 Ver la transcripción (después de responder)</summary><p>En mi familia, la comida de Navidad es muy importante. La preparamos entre todos. Mi madre hace la sopa y mi padre asa el cordero en el horno. Yo compro el postre: este año he comprado turrón y fruta. Mi abuela siempre cuenta historias de cuando era pequeña. Ayer fui al mercado y encontré unas gambas muy frescas; las he guardado en la nevera. Nos sentamos a la mesa a las tres y terminamos muy tarde.</p></details></div>
+</section>
+<section aria-labelledby="tab-escribir" id="escribir" role="tabpanel" tabindex="0"><h2>✍️ Expresión escrita</h2>
+<p class="note">Tiempo orientativo: 40 minutos para las dos pruebas. La profesora no ha dicho cuántas palabras hay que escribir: pregúntaselo; el contador es solo para practicar. Tu texto no se guarda ni se envía.</p><div class="card" style="margin-top:14px"><h3>Prueba 1 · Un correo a un amigo sobre tus planes</h3><p>Un amigo viene a Madrid. Escríbele un correo. Incluye:</p><ul class="clean"><li>Un saludo y tu alegría por su visita.</li><li>Tres lugares que debe visitar y por qué.</li><li>Qué vais a hacer el sábado (con <b>vamos a</b>).</li><li>Un plato típico que tiene que probar.</li><li>Una despedida.</li></ul><textarea class="wr" id="wr1" oninput="wcount(1)" placeholder="Escribe aquí tu texto…"></textarea><div class="wc" id="wc1">0 palabras</div><details class="model"><summary>✅ Lista de control y modelo</summary><p><b>Comprueba:</b> ¿contestas a todos los puntos? ¿usas conectores (<i>y, pero, porque, además</i>)? ¿has revisado los verbos y las tildes?</p><div class="reading"><p>Hola, Marcos: ¡Qué alegría que vengas a Madrid! Te recomiendo visitar el Retiro, porque es muy bonito, y el Museo del Prado. El sábado vamos a pasear por el centro y después vamos a comer en un mercado. Tienes que probar los churros con chocolate. ¡Qué ganas de verte! Un abrazo, Rafa.</p></div></details></div><div class="card" style="margin-top:14px"><h3>Prueba 2 · Cuenta tu fin de semana</h3><p>Cuenta qué has hecho este fin de semana y qué hiciste el año pasado en vacaciones. Incluye:</p><ul class="clean"><li>Qué <b>has hecho</b> este fin de semana (pretérito perfecto).</li><li>Qué <b>hiciste</b> en tus últimas vacaciones (indefinido).</li><li>Con quién fuiste y qué tal estuvo.</li><li>Qué vas a hacer el próximo fin de semana.</li></ul><textarea class="wr" id="wr2" oninput="wcount(2)" placeholder="Escribe aquí tu texto…"></textarea><div class="wc" id="wc2">0 palabras</div><details class="model"><summary>✅ Lista de control y modelo</summary><p><b>Comprueba:</b> ¿contestas a todos los puntos? ¿usas conectores (<i>y, pero, porque, además</i>)? ¿has revisado los verbos y las tildes?</p><div class="reading"><p>Este fin de semana he descansado mucho y he ido al cine con mis amigos. El año pasado, en vacaciones, viajé a Lisboa con mi hermana. Fue un viaje divertido y comimos muy bien. El próximo fin de semana voy a visitar un museo.</p></div></details></div><div class="card" style="margin-top:14px"><h3>Prueba 3 · Consejos de salud</h3><p>Una amiga está estresada y duerme poco. Escríbele consejos. Incluye:</p><ul class="clean"><li>Un saludo y una pregunta: qué le pasa.</li><li>Tres consejos con <b>tienes que, debes, lo mejor es</b>.</li><li>Un deporte o actividad que va bien para el estrés.</li><li>Un remedio o una infusión.</li></ul><textarea class="wr" id="wr3" oninput="wcount(3)" placeholder="Escribe aquí tu texto…"></textarea><div class="wc" id="wc3">0 palabras</div><details class="model"><summary>✅ Lista de control y modelo</summary><p><b>Comprueba:</b> ¿contestas a todos los puntos? ¿usas conectores (<i>y, pero, porque, además</i>)? ¿has revisado los verbos y las tildes?</p><div class="reading"><p>Hola, Ana: ¿Qué te pasa? Tienes mala cara. Debes dormir entre siete y ocho horas y tienes que beber agua. Lo mejor es hacer yoga, porque va muy bien para prevenir el estrés. Por la noche puedes tomar una infusión sin cafeína. Un beso.</p></div></details></div><div class="card" style="margin-top:14px"><h3>Prueba 4 · Una comida familiar</h3><p>Describe una comida familiar de tu país. Incluye:</p><ul class="clean"><li>Cuándo la celebráis y quién viene.</li><li>Qué coméis y bebéis.</li><li>Qué hace cada persona (usa <b>lo, la, los, las</b>).</li><li>La última vez que la celebraste (indefinido).</li></ul><textarea class="wr" id="wr4" oninput="wcount(4)" placeholder="Escribe aquí tu texto…"></textarea><div class="wc" id="wc4">0 palabras</div><details class="model"><summary>✅ Lista de control y modelo</summary><p><b>Comprueba:</b> ¿contestas a todos los puntos? ¿usas conectores (<i>y, pero, porque, además</i>)? ¿has revisado los verbos y las tildes?</p><div class="reading"><p>La comida de Nochebuena es muy importante en mi familia. Vienen mis abuelos, mis tíos y mis primos. Comemos pollo y ensalada. La ensalada la prepara mi madre y el pollo lo hace mi padre. La última vez, mi abuela nos contó muchas historias.</p></div></details></div><div class="card" style="margin-top:14px"><h3>Prueba 5 · Cualidades y profesión (A1, unidad 9)</h3><p>Escribe sobre una profesión y una persona que conoces. Incluye:</p><ul class="clean"><li>Una profesión y tres cualidades (<b>tiene que ser, hay que ser</b>).</li><li>Una persona de tu familia con esa profesión.</li><li>Desde hace cuánto tiempo trabaja allí.</li><li>Algo que ha hecho esta semana (perfecto).</li></ul><textarea class="wr" id="wr5" oninput="wcount(5)" placeholder="Escribe aquí tu texto…"></textarea><div class="wc" id="wc5">0 palabras</div><details class="model"><summary>✅ Lista de control y modelo</summary><p><b>Comprueba:</b> ¿contestas a todos los puntos? ¿usas conectores (<i>y, pero, porque, además</i>)? ¿has revisado los verbos y las tildes?</p><div class="reading"><p>Para ser profesor hay que ser paciente y simpático. Mi tío es profesor y tiene que ser muy responsable. Trabaja en un colegio desde hace diez años. Esta semana ha corregido muchos exámenes.</p></div></details></div><div class="card" style="margin-top:14px"><h3>Prueba 6 · Gestos y estados de ánimo</h3><p>Cuenta cómo reaccionas en estas situaciones. Incluye:</p><ul class="clean"><li>Qué haces cuando estás nervioso/a.</li><li>Qué haces cuando estás enfadado/a.</li><li>Qué haces cuando estás aburrido/a.</li><li>Una situación reciente en la que estuviste preocupado/a.</li></ul><textarea class="wr" id="wr6" oninput="wcount(6)" placeholder="Escribe aquí tu texto…"></textarea><div class="wc" id="wc6">0 palabras</div><details class="model"><summary>✅ Lista de control y modelo</summary><p><b>Comprueba:</b> ¿contestas a todos los puntos? ¿usas conectores (<i>y, pero, porque, además</i>)? ¿has revisado los verbos y las tildes?</p><div class="reading"><p>Cuando estoy nervioso, muevo las piernas y me muerdo las uñas. Cuando estoy enfadado, cruzo los brazos y me quedo callado. Cuando estoy aburrido, bostezo. La semana pasada estuve preocupado por un examen.</p></div></details></div></section>
+<section aria-labelledby="tab-oral" id="oral" role="tabpanel" tabindex="0"><h2>🗣️ Expresión oral: monólogo</h2>
+<p class="note">En esta prueba hablas <b>solo</b>. Tienes <b>1 minuto para leer y pensar</b> (sin escribir) y después hablas <b>entre 2 y 3 minutos</b>, con ejemplos y tu opinión. Practica en voz alta y, si quieres, grábate.</p>
+<div class="card"><h3>🎡 Ruleta de conversación</h3><p>Los 10 temas de la clase del 3 de diciembre. Pulsa el botón para que la página elija uno y te lleve a su tarjeta.</p>
+<div class="player"><button class="pbtn" onclick="spinRoulette()" type="button">🎲 Girar la ruleta</button><span class="phase" id="roulette-out">Pulsa para elegir un tema</span></div>
+<ol><li><a href="#oral-2" onclick="goOral(2);return false;">Una persona importante para mí</a></li><li><a href="#oral-3" onclick="goOral(3);return false;">Un día perfecto</a></li><li><a href="#oral-4" onclick="goOral(4);return false;">Experiencias interesantes de mi vida en España</a></li><li><a href="#oral-5" onclick="goOral(5);return false;">Una fiesta de mi país que me encanta</a></li><li><a href="#oral-6" onclick="goOral(6);return false;">Cómo prevenir el estrés</a></li><li><a href="#oral-7" onclick="goOral(7);return false;">Una tradición española que me gusta</a></li><li><a href="#oral-8" onclick="goOral(8);return false;">Cómo ser una persona saludable</a></li><li><a href="#oral-9" onclick="goOral(9);return false;">Mis vacaciones ideales</a></li><li><a href="#oral-10" onclick="goOral(10);return false;">Actividades para hacer en Madrid</a></li><li><a href="#oral-11" onclick="goOral(11);return false;">Costumbres sorprendentes de los españoles</a></li></ol></div>
+<div class="card" style="margin-top:14px"><h3>🧭 Estructura de un buen monólogo</h3><ul class="clean"><li><b>1. Presenta el tema:</b> «Voy a hablar de…».</li><li><b>2. Cuenta lo general:</b> qué es, cuándo, con quién.</li><li><b>3. Da detalles y ejemplos:</b> «Por ejemplo…», «Lo mejor es…».</li><li><b>4. Cuenta una experiencia (pasado):</b> «La última vez que… fue…».</li><li><b>5. Habla del futuro y da tu opinión:</b> «El año que viene voy a…», «Para mí…».</li><li><b>6. Cierra:</b> «En resumen…», «Esto es todo».</li></ul></div>
+<div class="card" style="margin-top:14px"><h3>🔊 Frases útiles</h3><div class="sound-bar"><span class="small">Toca para escuchar.</span></div><div class="example"><b>Voy a hablar de una persona importante para mí.</b></div><div class="example"><b>Por un lado… pero, por otro lado…</b></div><div class="example"><b>La última vez que fui fue el año pasado.</b></div><div class="example"><b>Lo que más me gusta es…</b></div><div class="example"><b>Para mí es muy importante porque…</b></div><div class="example"><b>El año que viene voy a…</b></div><div class="example"><b>Me da vergüenza, pero me encanta.</b></div><div class="example"><b>En resumen, creo que…</b></div></div>
+<div class="card" style="margin-top:14px"><h3>🩺 Salud y bienestar · Vocabulario clave</h3><p class="small">«En la vida actual, muchas personas se cuidan para estar sanas. Sin embargo, cuidarse no solo es comer bien.»</p><div class="example"><b>La salud es muy importante.</b></div><div class="example"><b>El bienestar es sentirse bien.</b></div><div class="example"><b>Para estar sano hay que comer bien.</b></div><div class="example"><b>Es importante cuidarse.</b></div><div class="example"><b>Quiero estar sana y feliz.</b></div><p class="small">salud (saúde) · bienestar (bem-estar) · comer bien (comer bem) · cuidarse (cuidar-se) · estar sano/a (estar saudável)</p></div>
+<div class="card" style="margin-top:14px"><h3>🎉 Guion para hablar de una celebración</h3><ul class="clean"><li><b>1. Nombre:</b> ¿Cómo se llama la celebración?</li><li><b>2. Cuándo:</b> ¿Cuándo se celebra?</li><li><b>3. Qué significa:</b> ¿Por qué es importante?</li><li><b>4. ¿Celebráis?:</b> ¿La celebráis en tu país o en tu familia?</li><li><b>5. Qué coméis y bebéis:</b> ¿Qué soléis comer y beber?</li><li><b>6. Qué hacen:</b> ¿Qué actividades hacéis?</li><li><b>7. Cuándo fue la última vez para mí:</b> experiencia personal (indefinido).</li></ul><p class="small"><b>Disfraz</b> = ropa con la que una persona se caracteriza de otro personaje. <b>Disfrazarse</b> = vestirse con un disfraz.</p><details class="model"><summary>💬 Ejemplo de respuesta (Carnaval)</summary><div class="reading"><p>Mi celebración favorita es el Carnaval. Se celebra en febrero y es una fiesta muy popular. La celebramos con disfraces, música y fiestas en la calle. Comemos tapas y bebemos refrescos. La última vez que la celebré fue el año pasado en Madrid.</p></div></details></div>
+<div class="card" style="margin-top:14px"><h3>💡 Temas de conversación y frases</h3><ul class="clean"><li><b>Gente que conocemos:</b> habla de una persona que conoces bien.</li><li><b>Gentes y costumbres:</b> comenta costumbres de tu país y de España.</li><li><b>Viajes:</b> cuenta un viaje que hiciste.</li><li><b>Comidas:</b> describe una comida típica que te gusta.</li><li><b>Nos sorprendió:</b> explica algo que te sorprendió.</li><li><b>Me da vergüenza:</b> habla de una situación en la que sentiste vergüenza.</li></ul><div class="example"><b>Conocí a mucha gente durante el viaje.</b></div><div class="example"><b>Me sorprendieron las costumbres de España.</b></div><div class="example"><b>Hice un viaje muy interesante a Madrid.</b></div><div class="example"><b>La comida española me sorprendió.</b></div><div class="example"><b>Me da vergüenza hablar delante de muchas personas.</b></div></div><div class="card" style="margin-top:14px"><h3>🎤 1 · Salud y bienestar</h3><p><b>Tema:</b> Habla sobre estas cuatro preguntas de la clase del 2 de diciembre.</p><ul class="clean"><li>¿Qué haces para <b>mantenerte saludable</b>?</li><li>¿Has estado <b>enfermo/a</b> recientemente? ¿Qué te pasó?</li><li>¿Qué sueles hacer cuando tienes <b>síntomas de gripe</b>?</li><li>En España, ¿las personas son <b>más sanas</b> que en tu país? ¿Por qué?</li></ul><div class="player"><button class="pbtn" onclick="startOral(1)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph1">Listo</span><span class="timer" id="tm1">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>Para mantenerme saludable intento dormir ocho horas, caminar todos los días y comer fruta. Hace un mes estuve enfermo: tuve gripe, me dolía la cabeza y tenía fiebre. Cuando tengo síntomas de gripe me quedo en casa, bebo mucha agua y tomo infusiones con miel. En España creo que la gente es más sana porque come mucha fruta y verdura y camina más que en mi país. En mi opinión, cuidarse no solo es comer bien: también hay que descansar y hacer deporte.</p></div></details></div><div id="oral-2"></div><div class="card" style="margin-top:14px"><h3>🎤 2 · Una persona importante para mí</h3><p><b>Tema:</b> Habla de una persona importante: quién es, cómo es, qué hacéis juntos y la última vez que la viste.</p><ul class="clean"><li>Cómo es (físico y carácter) y a qué se dedica.</li><li>Desde hace cuánto la conoces.</li><li>Algo que hicisteis juntos (indefinido).</li><li>Qué vais a hacer en el futuro.</li></ul><div class="player"><button class="pbtn" onclick="startOral(2)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph2">Listo</span><span class="timer" id="tm2">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>Voy a hablar de mi hermana. Se llama Laura, es alta, morena y muy simpática. Trabaja de enfermera y es muy responsable. La conozco desde siempre. La última vez que la vi fue el verano pasado: viajamos a la playa y lo pasamos genial. El año que viene vamos a viajar juntas a Italia. Para mí es muy importante porque siempre me ayuda.</p></div></details></div><div id="oral-3"></div><div class="card" style="margin-top:14px"><h3>🎤 3 · Un día perfecto</h3><p><b>Tema:</b> Describe cómo sería un día perfecto para ti.</p><ul class="clean"><li>Qué haces desde la mañana.</li><li>Con quién estás y dónde.</li><li>Qué comes y qué haces por la tarde y por la noche.</li><li>La última vez que tuviste un día así (indefinido).</li></ul><div class="player"><button class="pbtn" onclick="startOral(3)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph3">Listo</span><span class="timer" id="tm3">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>Mi día perfecto empieza tarde. Desayuno en una cafetería, después paseo por el parque y como con mis amigos. Por la tarde voy al cine y por la noche ceno en casa. La última vez que tuve un día así fue en septiembre: fuimos a la playa y lo pasamos muy bien. Para mí un día perfecto es un día sin prisa.</p></div></details></div><div id="oral-4"></div><div class="card" style="margin-top:14px"><h3>🎤 4 · Experiencias interesantes de mi vida en España</h3><p><b>Tema:</b> Cuenta experiencias interesantes que has vivido en España.</p><ul class="clean"><li>Una experiencia que has vivido aquí (perfecto).</li><li>Cuándo fue y con quién (indefinido).</li><li>Qué te gustó o te sorprendió.</li><li>Qué te gustaría hacer todavía.</li></ul><div class="player"><button class="pbtn" onclick="startOral(4)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph4">Listo</span><span class="timer" id="tm4">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>En España he vivido muchas experiencias interesantes. He viajado a varias ciudades y he probado platos nuevos. El año pasado fui a una fiesta de un pueblo con unos amigos: comimos mucho y bailamos en la calle. Me sorprendió lo mucho que socializa la gente. Todavía no he visitado Andalucía, pero el año que viene pienso ir.</p></div></details></div><div id="oral-5"></div><div class="card" style="margin-top:14px"><h3>🎤 5 · Una fiesta de mi país que me encanta</h3><p><b>Tema:</b> Habla de una fiesta de tu país siguiendo el guion de la clase.</p><ul class="clean"><li>Nombre y cuándo se celebra.</li><li>Qué significa.</li><li>Qué coméis y bebéis y qué hacéis.</li><li>Cuándo fue la última vez que la celebraste.</li></ul><div class="player"><button class="pbtn" onclick="startOral(5)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph5">Listo</span><span class="timer" id="tm5">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>Mi fiesta favorita es el Carnaval. Se celebra en febrero y es una fiesta muy popular. La gente se disfraza y hay música en la calle. Comemos dulces y bebemos refrescos. La última vez que la celebré fue el año pasado en mi ciudad y me lo pasé genial.</p></div></details></div><div id="oral-6"></div><div class="card" style="margin-top:14px"><h3>🎤 6 · Cómo prevenir el estrés</h3><p><b>Tema:</b> Explica qué haces y qué recomiendas para prevenir el estrés.</p><ul class="clean"><li>Qué te estresa.</li><li>Qué haces cuando estás nervioso/a.</li><li>Consejos con <b>debes, tienes que, lo mejor es</b>.</li><li>Una vez que combatiste el estrés (indefinido).</li></ul><div class="player"><button class="pbtn" onclick="startOral(6)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph6">Listo</span><span class="timer" id="tm6">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>Me estresan los exámenes y el trabajo. Cuando estoy nervioso, muevo las piernas. Para prevenir el estrés debes dormir bien y tienes que hacer deporte. Lo mejor es hacer yoga o caminar. La semana pasada combatí el estrés con una clase de yoga y me sentí mucho mejor.</p></div></details></div><div id="oral-7"></div><div class="card" style="margin-top:14px"><h3>🎤 7 · Una tradición española que me gusta</h3><p><b>Tema:</b> Habla de una tradición española que te gusta.</p><ul class="clean"><li>Qué tradición es y cuándo se celebra.</li><li>Qué hace la gente y qué se come.</li><li>Por qué te gusta o qué te sorprende.</li><li>La última vez que participaste (indefinido).</li></ul><div class="player"><button class="pbtn" onclick="startOral(7)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph7">Listo</span><span class="timer" id="tm7">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>Una tradición española que me gusta es comer las doce uvas en Nochevieja. Se hace el 31 de diciembre a las doce de la noche: la gente come una uva con cada campanada. Me gusta porque toda la familia está junta y todos se ríen. La primera vez fue difícil porque comí muy rápido. El próximo año voy a repetirlo con mis amigos.</p></div></details></div><div id="oral-8"></div><div class="card" style="margin-top:14px"><h3>🎤 8 · Cómo ser una persona saludable</h3><p><b>Tema:</b> Habla de lo que haces y de lo que se debe hacer para cuidarse.</p><ul class="clean"><li>Qué haces para mantenerte sano/a.</li><li>Consejos con <b>hay que, tienes que, lo mejor es</b>.</li><li>La última vez que estuviste enfermo/a (indefinido).</li><li>Qué vas a cambiar en el futuro.</li></ul><div class="player"><button class="pbtn" onclick="startOral(8)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph8">Listo</span><span class="timer" id="tm8">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>Para ser una persona saludable hay que dormir ocho horas, comer fruta y hacer ejercicio. Yo hago yoga porque va muy bien para la espalda. La última vez que estuve enfermo fue en octubre: tuve gripe y me dolía la cabeza. Lo mejor fue descansar. El año que viene voy a apuntarme a natación.</p></div></details></div><div id="oral-9"></div><div class="card" style="margin-top:14px"><h3>🎤 9 · Mis vacaciones ideales</h3><p><b>Tema:</b> Habla de tus vacaciones ideales y de las últimas vacaciones que hiciste.</p><ul class="clean"><li>Dónde y con quién irías.</li><li>Qué actividades haces: descansar, visitar, probar la comida.</li><li>Tus últimas vacaciones (indefinido).</li><li>Tus planes (ir a, pensar, querer).</li></ul><div class="player"><button class="pbtn" onclick="startOral(9)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph9">Listo</span><span class="timer" id="tm9">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>Mis vacaciones ideales son en una isla del Caribe. Quiero tumbarme en la playa, ver el atardecer y probar la comida local. Mis últimas vacaciones fueron en Portugal: viajé con mis amigos y visitamos Lisboa. Este verano pienso viajar a Perú y voy a visitar Lima.</p></div></details></div><div id="oral-10"></div><div class="card" style="margin-top:14px"><h3>🎤 10 · Actividades para hacer en Madrid</h3><p><b>Tema:</b> Recomienda actividades en Madrid a un amigo que viene.</p><ul class="clean"><li>Tres lugares y por qué.</li><li>Qué comer y qué beber.</li><li>Qué has hecho tú allí (perfecto o indefinido).</li><li>Qué plan recomiendas para el fin de semana.</li></ul><div class="player"><button class="pbtn" onclick="startOral(10)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph10">Listo</span><span class="timer" id="tm10">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>En Madrid hay muchas actividades. Te recomiendo visitar el Retiro y pasear por el centro. Tienes que probar los churros. Yo he visitado el Prado tres veces y siempre me ha gustado. El fin de semana lo mejor es hacer una ruta por los mercados.</p></div></details></div><div id="oral-11"></div><div class="card" style="margin-top:14px"><h3>🎤 11 · Costumbres sorprendentes de los españoles</h3><p><b>Tema:</b> Habla de lo que te sorprendió de España y de lo que te da vergüenza.</p><ul class="clean"><li>Una costumbre que te sorprendió.</li><li>Comparación con tu país.</li><li>Qué has hecho para adaptarte.</li><li>Algo que te da vergüenza.</li></ul><div class="player"><button class="pbtn" onclick="startOral(11)" type="button">⏱ Empezar (1 min + 3 min)</button><span class="phase" id="ph11">Listo</span><span class="timer" id="tm11">1:00</span></div><details class="model"><summary>💬 Ver un modelo de respuesta</summary><div class="reading"><p>Me sorprendió que los españoles cenan muy tarde. En mi país cenamos a las siete. Me he acostumbrado y ahora ceno a las nueve. Al principio me daba vergüenza hablar español, pero ahora me gusta practicar.</p></div></details></div><script>
+var ORAL_TOPICS=["Una persona importante para mí", "Un día perfecto", "Experiencias interesantes de mi vida en España", "Una fiesta de mi país que me encanta", "Cómo prevenir el estrés", "Una tradición española que me gusta", "Cómo ser una persona saludable", "Mis vacaciones ideales", "Actividades para hacer en Madrid", "Costumbres sorprendentes de los españoles"];
+function goOral(n){var e=document.getElementById('oral-'+n);if(e){e.scrollIntoView({behavior:'smooth',block:'start'});}}
+function spinRoulette(){var i=Math.floor(Math.random()*ORAL_TOPICS.length);document.getElementById('roulette-out').textContent='Tema: '+ORAL_TOPICS[i];goOral(i+2);}
+</script></section>
+<section aria-labelledby="tab-uni" id="uni" role="tabpanel" tabindex="0"><h2>🧩 Unidades 5-8 y A1: banco de preguntas</h2><p class="note">Todas las preguntas se corrigen al instante. Pulsa 🔊 para escuchar cada pregunta.</p>
+<h3 style="margin:18px 4px 8px">🍽️ Unidad 5 · Comida y recetas</h3><div class="card"><h3>5.1 · Pronombres de OD e imperativo</h3><div id="q-u5a"></div></div><div class="card" style="margin-top:14px"><h3>5.2 · Vocabulario de comida y cocina</h3><div id="q-u5b"></div></div>
+<h3 style="margin:24px 4px 8px">🎭 Unidad 6 · Guía del ocio</h3><div class="card"><h3>6.1 · Pretérito perfecto e indefinido</h3><div id="q-u6a"></div></div><div class="card" style="margin-top:14px"><h3>6.2 · Participios irregulares</h3><div id="q-u6b"></div></div><div class="card" style="margin-top:14px"><h3>6.3 · Valorar y reaccionar</h3><div id="q-u6c"></div></div>
+<h3 style="margin:24px 4px 8px">🗺️ Unidad 7 · Planes y futuro</h3><div class="card"><h3>7.1 · Ir a, pensar, querer y marcadores</h3><div id="q-u7a"></div></div><div class="card" style="margin-top:14px"><h3>7.2 · Conectores y reacciones</h3><div id="q-u7b"></div></div><div class="card" style="margin-top:14px"><h3>7.3 · Toda una vida y experiencias</h3><div id="q-u7c"></div></div>
+<h3 style="margin:24px 4px 8px">🩺 Unidad 8 · Salud y bienestar</h3><div class="card"><h3>8.1 · Doler, tener y estar</h3><div id="q-u8a"></div></div><div class="card" style="margin-top:14px"><h3>8.2 · Ser y estar</h3><div id="q-u8b"></div></div><div class="card" style="margin-top:14px"><h3>8.3 · Consejos y expresiones de tiempo</h3><div id="q-u8c"></div></div><div class="card" style="margin-top:14px"><h3>8.4 · Verbos de salud y vocabulario</h3><div id="q-u8d"></div></div><div class="card" style="margin-top:14px"><h3>8.5 · Gestos, estados de ánimo y deportes</h3><div id="q-u8e"></div></div>
+<h3 style="margin:24px 4px 8px">📚 Libro A1 · Unidad 9</h3><div class="card"><h3>A1.1 · Pretérito perfecto: forma y marcadores</h3><div id="q-a1a"></div></div><div class="card" style="margin-top:14px"><h3>A1.2 · Cualidades, profesiones y duración</h3><div id="q-a1b"></div></div><div class="card" style="margin-top:14px"><h3>A1.3 · Frecuencia, experiencias y biografías</h3><div id="q-a1c"></div></div></section>
+<section aria-labelledby="tab-verb" id="verb" role="tabpanel" tabindex="0"><h2>🔤 Verbos y errores frecuentes</h2><p class="note">Los errores de forma verbal restan puntos. Practica y revisa tus textos.</p><div class="card"><h3>Pretérito indefinido: irregulares y cambios ortográficos</h3><div id="q-vp"></div></div><div class="card" style="margin-top:14px"><h3>Presente: irregulares y pronominales</h3><div id="q-vpr"></div></div>
+<div class="card" style="margin-top:14px"><h3>⚠️ Lista de errores frecuentes</h3><ul class="clean"><li><b>Perfecto:</b> he hecho, he escrito, he visto, he vuelto, he puesto, he dicho, he roto.</li><li><b>Doler:</b> me duele la cabeza, me duelen los pies (no «mi cabeza duele»).</li><li><b>Ser / estar:</b> soy tranquilo (carácter), estoy nervioso (hoy).</li><li><b>Tener que</b> lleva «que»; <b>deber</b> no: tienes que dormir, debes dormir.</li><li><b>Pronombres:</b> la he preparado (antes de «he»); córtalo (detrás del imperativo).</li><li><b>Tiempo:</b> desde hace dos años; hace dos años; durante dos años.</li><li><b>Tilde:</b> también, después, además, aquí, así, mí, vio, dio, fue.</li><li><b>Reflexivos:</b> me levanto, te duchas, se muerde.</li></ul></div>
+<div class="card" style="margin-top:14px"><h3>🔎 Revisión rápida de tu texto</h3><p class="small">Pega aquí un texto: la página busca algunos errores comunes. No se guarda ni se envía.</p><textarea class="wr" id="chk" placeholder="Pega tu texto…"></textarea><div style="margin-top:8px"><button class="pbtn" onclick="checkText()" type="button">🔎 Revisar</button></div><div id="chkout"></div></div></section>
+<section aria-labelledby="tab-rep" id="rep" role="tabpanel" tabindex="0"><h2>✅ Mini simulacro mezclado</h2><p class="note">20 preguntas de las unidades 5 a 8 y del libro A1.</p>
+<div class="card"><div id="q-mix"></div></div>
+<div class="card" style="margin-top:14px"><h3>✅ Lista de control antes del examen</h3>
+<label><input type="checkbox" onchange="tick(this)"> Sé escribir <b>dos textos cortos</b> contestando a todos los puntos.</label><br>
+<label><input type="checkbox" onchange="tick(this)"> Distingo <b>perfecto</b> e <b>indefinido</b> y conozco los participios irregulares.</label><br>
+<label><input type="checkbox" onchange="tick(this)"> Sé hablar de <b>planes</b> y de <b>salud</b> (doler, tener, estar, consejos).</label><br>
+<label><input type="checkbox" onchange="tick(this)"> He practicado el <b>monólogo oral</b> de 2-3 minutos con varios temas.</label><br>
+<label><input type="checkbox" onchange="tick(this)"> Sé quedar abajo a la hora que dice la profesora.</label>
+<div class="progress" style="margin-top:12px"><span id="bar"></span></div><p id="count" class="small">0/5 completado</p></div></section>
+<script>
+let esVoice=null, speechRate=0.88;
+function showTab(id,btn){
+ const target=document.getElementById(id); if(!target)return;
+ document.querySelectorAll('section[role="tabpanel"]').forEach(s=>s.classList.remove('active'));
+ target.classList.add('active');
+ document.querySelectorAll('.tab-nav button[role="tab"]').forEach(b=>{
+  const active=b===btn || b.dataset.tab===id;
+  b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));b.setAttribute('tabindex',active?'0':'-1');
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function pickEs(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();esVoice=vs.find(v=>v.lang==='es-ES')||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('es'))||null;}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickEs;pickEs();}
+function say(txt){
+ if(!('speechSynthesis' in window)){return;}
+ // Limpiar símbolos de formato para que el lector pronuncie el contenido, no las barras.
+ const spoken=String(txt)
+  .replace(/[|]+/g,' ')
+  .replace(/_{2,}/g,', ... ,')
+  .replace(/\s*\/\s*/g, ', ')
+  .replace(/(?:^|\s):-{1,}\s*/g, ' ')
+  .replace(/[-]{2,}/g, ' ')
+  .replace(/\s{2,}/g, ' ')
+  .trim();
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spoken);u.lang='es-ES';u.rate=speechRate;if(esVoice)u.voice=esVoice;speechSynthesis.speak(u);
+}
+function setSpeechSpeed(rate,btn){speechRate=rate;document.querySelectorAll('.speed-btn').forEach(b=>b.classList.toggle('active',b===btn));}
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.tab-nav button[role="tab"]').forEach(btn=>{btn.addEventListener('click',()=>showTab(btn.dataset.tab,btn));btn.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const tabs=[...document.querySelectorAll('.tab-nav button[role="tab"]')];const i=tabs.indexOf(btn);const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];next.focus();showTab(next.dataset.tab,next);}});});
+ document.querySelectorAll('.speed-btn').forEach(btn=>btn.addEventListener('click',()=>setSpeechSpeed(Number(btn.dataset.rate),btn)));
+ const theme=document.querySelector('.theme-toggle');if(theme)theme.addEventListener('click',()=>{const light=document.documentElement.getAttribute('data-theme')!=='light';document.documentElement.setAttribute('data-theme',light?'light':'dark');theme.textContent=light?'☀️':'🌙';theme.setAttribute('aria-pressed',String(!light));});
+});
+// botón 🔊 en cada frase de ejemplo de TODAS las pestañas (solo el texto en español, dentro de <b>)
+document.querySelectorAll('.example').forEach(el=>{
+ const b=el.querySelector('b'); if(!b) return;
+ const txt=b.textContent.trim();
+ const wrap=document.createElement('span');
+ while(el.firstChild) wrap.appendChild(el.firstChild);
+ el.appendChild(wrap);
+ el.classList.add('sayable');
+ const btn=document.createElement('button');
+ btn.type='button';btn.className='speak';btn.textContent='🔊';
+ btn.setAttribute('aria-label','Escuchar: '+txt);
+ btn.onclick=()=>say(txt);
+ el.appendChild(btn);
+});
+const HAS_TTS='speechSynthesis' in window;
+if(!HAS_TTS) document.querySelectorAll('.sound-bar').forEach(x=>x.style.display='none');
+
+function makeQuiz(id,qs){
+  const box=document.getElementById(id); if(!box)return;
+  box.innerHTML='';
+  const form=document.createElement('div'); form.className='quiz-all';
+  qs.forEach((q,qi)=>{
+    const card=document.createElement('div');card.className='quiz-question';
+    const questionHead=document.createElement('div');questionHead.className='quiz-question-head';
+    const p=document.createElement('p');p.innerHTML='<b>'+q.t+'</b>';questionHead.appendChild(p);
+    const audio=document.createElement('button');audio.type='button';audio.className='quiz-audio';audio.textContent='🔊';audio.title='Escuchar la pregunta';audio.setAttribute('aria-label','Escuchar la pregunta');
+    audio.onclick=()=>say(q.t);
+    questionHead.appendChild(audio);card.appendChild(questionHead);
+    const grid=document.createElement('div');grid.className='choice-grid';
+    q.o.forEach((opt,i)=>{const optionWrap=document.createElement('div');optionWrap.className='quiz-option';const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.i=i;b.textContent=opt;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{
+        // Cada alternativa también se pronuncia al hacer clic.
+        // El audio usa el mismo control global Lento / Normal / Rápido.
+        say(opt);
+        const buttons=[...card.querySelectorAll('.choice')];
+        const fb=card.querySelector('.feedback');
+        buttons.forEach(x=>{x.classList.remove('selected','correct','wrong');x.setAttribute('aria-pressed','false');});
+        b.classList.add('selected');b.setAttribute('aria-pressed','true');card.dataset.answer=i;
+        if(i===q.a){
+          b.classList.add('correct');
+          fb.className='feedback ok';
+          fb.innerHTML='✅ Correcto.'+(q.e?'<br>'+q.e:'');
+          card.dataset.correct='true';
+        }else{
+          b.classList.add('wrong');
+          fb.className='feedback bad';
+          fb.innerHTML='❌ Incorrecto. Vuelve a intentarlo.';
+          card.dataset.correct='false';
+        }
+      });optionWrap.appendChild(b);grid.appendChild(optionWrap);});
+    card.appendChild(grid);
+    const fb=document.createElement('div');fb.className='feedback';fb.setAttribute('aria-live','polite');card.appendChild(fb);
+    form.appendChild(card);
+  });
+  const check=document.createElement('button');check.type='button';check.className='check-all';check.textContent='Comprobar Respuestas';
+  const result=document.createElement('div');result.className='quiz-result';result.setAttribute('aria-live','polite');
+  check.addEventListener('click',()=>{
+    let score=0, unanswered=0;
+    form.querySelectorAll('.quiz-question').forEach((card,qi)=>{
+      const q=qs[qi], selected=card.querySelector('.choice.selected'), buttons=card.querySelectorAll('.choice'), fb=card.querySelector('.feedback');
+      if(selected && Number(selected.dataset.i)===q.a){score++;}
+      else if(!selected){unanswered++;fb.className='feedback bad';fb.innerHTML='⚠️ Falta responder esta pregunta.';}
+    });
+    const incorrect=qs.length-score-unanswered;
+    result.innerHTML='<div class=\"result-main\">Resultado: <strong>'+score+' de '+qs.length+'</strong> respuestas correctas.</div>'
+      +'<div class=\"result-stats\"><span class=\"result-ok\">✅ '+score+' correctas</span>'
+      +'<span class=\"result-bad\">❌ '+incorrect+' incorrectas</span>'
+      +'<span class=\"result-warn\">⚠️ '+unanswered+' sin responder</span></div>';
+    check.disabled=true;
+  });
+  box.appendChild(form);box.appendChild(check);box.appendChild(result);
+}
+
+makeQuiz("q-l1",[{"t": "Marta quiere hacer algo gratis el domingo por la tarde.", "o": ["B", "A", "D"], "a": 1, "e": "El museo A es gratis el domingo por la tarde."}, {"t": "Daniel quiere relajar el cuerpo y la mente.", "o": ["C", "A", "B"], "a": 2, "e": "La clase de yoga."}, {"t": "Sara busca una actividad de noche con música.", "o": ["A", "C", "D"], "a": 2, "e": "El concierto de jazz."}, {"t": "Los amigos de Luis quieren hacer deporte al aire libre.", "o": ["C", "D", "B"], "a": 0, "e": "Ruta en bici por el parque."}]);
+makeQuiz("q-l2",[{"t": "¿Desde cuándo va Clara a nadar?", "o": ["desde hace un mes", "desde hace un año", "desde ayer"], "a": 0, "e": "El texto: desde hace un mes."}, {"t": "¿Qué le duele a Clara?", "o": ["la espalda", "los pies", "la garganta"], "a": 0, "e": "Le duele la espalda."}, {"t": "¿Qué ha dejado este año?", "o": ["el café", "el deporte", "el trabajo"], "a": 0, "e": "Ha dejado el café."}, {"t": "¿Qué le ha recomendado la médica?", "o": ["trabajar más", "dormir entre siete y ocho horas", "comer más dulces"], "a": 1, "e": "Debe dormir entre siete y ocho horas."}, {"t": "¿Qué va a hacer Clara el año que viene?", "o": ["viajar a Perú", "dejar el trabajo", "apuntarse a yoga"], "a": 2, "e": "Pienso apuntarme a yoga."}]);
+makeQuiz("q-a1",[{"t": "¿Qué va a hacer Irene el viernes?", "o": ["ir a patinar", "ir al cine", "ir al teatro"], "a": 2, "e": "El viernes teatro."}, {"t": "¿A qué hora empieza la obra?", "o": ["a las siete", "a las nueve", "a las ocho"], "a": 2, "e": "A las ocho."}, {"t": "¿Con quién va a comer el sábado?", "o": ["con sus padres", "con su hermana", "con Pablo"], "a": 0, "e": "Con sus padres."}, {"t": "¿Qué quiere hacer el domingo?", "o": ["patinar en el parque", "ir al museo", "dormir"], "a": 0, "e": "Quiere patinar."}, {"t": "¿Qué duda Irene?", "o": ["si tiene tiempo", "si tiene dinero", "si va a llover"], "a": 2, "e": "No sabe si va a llover."}]);
+makeQuiz("q-a2",[{"t": "¿Qué le duele a Lucas?", "o": ["la espalda", "la garganta y la cabeza", "los pies"], "a": 1, "e": "Garganta y cabeza."}, {"t": "¿Cuándo tuvo fiebre?", "o": ["hace una semana", "ayer", "hoy"], "a": 1, "e": "Ayer."}, {"t": "¿Qué tiene Lucas según el médico?", "o": ["anemia", "una migraña", "un resfriado"], "a": 2, "e": "Es un resfriado."}, {"t": "¿Qué debe tomar?", "o": ["refrescos fríos", "infusiones con miel y limón", "café"], "a": 1, "e": "Infusiones con miel y limón."}, {"t": "¿Cuándo debe volver al médico?", "o": ["mañana", "si sigue mal dentro de tres días", "nunca"], "a": 1, "e": "Si sigue mal en tres días."}]);
+makeQuiz("q-a3",[{"t": "¿Quién hace la sopa?", "o": ["el padre", "la madre", "la abuela"], "a": 1, "e": "Mi madre hace la sopa."}, {"t": "¿Qué asa el padre?", "o": ["pollo", "pescado", "cordero"], "a": 2, "e": "Asa cordero."}, {"t": "¿Qué ha comprado la persona que habla?", "o": ["gambas y vino", "turrón y fruta", "pan y leche"], "a": 1, "e": "Ha comprado turrón y fruta."}, {"t": "¿Dónde encontró las gambas?", "o": ["en el supermercado", "en casa", "en el mercado"], "a": 2, "e": "Fue al mercado."}, {"t": "¿A qué hora se sientan a la mesa?", "o": ["a las dos", "a las tres", "a las cuatro"], "a": 1, "e": "A las tres."}]);
+makeQuiz("q-u5a",[{"t": "— ¿Has comprado el pan? — Sí, ___ he comprado esta mañana.", "o": ["le", "la", "lo"], "a": 2, "e": "Pan es masculino: lo."}, {"t": "Las patatas ___ cortas en trozos finos.", "o": ["les", "las", "los"], "a": 1, "e": "Patatas es femenino plural: las."}, {"t": "Imperativo: «Pela la cebolla» → «___».", "o": ["Pélala", "La pela", "Pélalo"], "a": 0, "e": "En imperativo afirmativo el pronombre va detrás y pegado."}, {"t": "«Los huevos los bates en un bol» significa que…", "o": ["los huevos se baten en un bol", "los huevos están en el bol", "no hay huevos"], "a": 0, "e": "Los = los huevos (OD)."}, {"t": "— ¿Has hecho la compra? — No, todavía no ___ he hecho.", "o": ["la", "lo", "le"], "a": 0, "e": "La compra: la; el pronombre va antes de he."}, {"t": "Añade sal y ___ bien. (mezclar, tú, con la sal)", "o": ["la mezcla", "mezcla la", "mézclala"], "a": 2, "e": "Mézclala: imperativo + pronombre con tilde."}]);
+makeQuiz("q-u5b",[{"t": "Para hacer guacamole necesitas…", "o": ["guantes", "aguacates", "almohadas"], "a": 1, "e": "Guacamole se hace con aguacate."}, {"t": "«Una comida casera» es una comida…", "o": ["muy cara", "hecha en casa", "comprada en la calle"], "a": 1, "e": "Casero = hecho en casa."}, {"t": "La comida que se compra y se come en la calle es…", "o": ["basura", "callejera", "casera"], "a": 1, "e": "Comida callejera."}, {"t": "En una cocina, el aparato donde se asa el cordero es…", "o": ["el grifo", "el horno", "la nevera"], "a": 1, "e": "Se asa en el horno."}, {"t": "Una sopa con poca sal está…", "o": ["salada", "picante", "sosa"], "a": 2, "e": "Sosa = poca sal."}, {"t": "Antes de comer, ponemos…", "o": ["la mesa", "el horno", "la nevera"], "a": 0, "e": "Poner la mesa."}]);
+makeQuiz("q-u6a",[{"t": "Esta mañana ___ muy temprano. (levantarse, yo)", "o": ["me he levantado", "me levantaba", "me levanté"], "a": 0, "e": "Esta mañana → pretérito perfecto."}, {"t": "Ayer ___ al cine con mis amigos. (ir, yo)", "o": ["fui", "iba", "he ido"], "a": 0, "e": "Ayer → indefinido."}, {"t": "Nunca ___ paella. (probar, yo)", "o": ["he probado", "probé", "probaba"], "a": 0, "e": "Nunca + experiencia hasta ahora: perfecto."}, {"t": "El año pasado ___ a Italia. (viajar, nosotros)", "o": ["hemos viajado", "viajaremos", "viajamos"], "a": 2, "e": "El año pasado → indefinido."}, {"t": "Este fin de semana ___ mucho. (descansar, yo)", "o": ["descansé", "descansaba", "he descansado"], "a": 2, "e": "Este fin de semana (aún no termina o es reciente): perfecto."}, {"t": "¿___ alguna vez en un concierto? (estar, tú)", "o": ["Estuviste", "Has estado", "Estabas"], "a": 1, "e": "Alguna vez → perfecto."}]);
+makeQuiz("q-u6b",[{"t": "Participio de «hacer»:", "o": ["hacho", "hacido", "hecho"], "a": 2, "e": "Participio irregular."}, {"t": "Participio de «escribir»:", "o": ["escribido", "escriptado", "escrito"], "a": 2, "e": "Escrito."}, {"t": "Participio de «ver»:", "o": ["vido", "veído", "visto"], "a": 2, "e": "Visto."}, {"t": "Participio de «volver»:", "o": ["volvido", "volvedo", "vuelto"], "a": 2, "e": "Vuelto."}, {"t": "Participio de «poner»:", "o": ["pondo", "puesto", "ponido"], "a": 1, "e": "Puesto."}, {"t": "Participio de «decir»:", "o": ["dicho", "decido", "dicido"], "a": 0, "e": "Dicho."}]);
+makeQuiz("q-u6c",[{"t": "«El local me pareció muy chulo» expresa…", "o": ["una valoración", "una obligación", "una pregunta"], "a": 0, "e": "Parecer sirve para valorar."}, {"t": "A mis primos ___ pareció divertido.", "o": ["les", "le", "los"], "a": 0, "e": "Plural: les."}, {"t": "A mí ___ encantan los museos.", "o": ["yo", "me", "mi"], "a": 1, "e": "Me encantan."}, {"t": "«¡Qué rollo!» significa que algo es…", "o": ["barato", "aburrido", "divertido"], "a": 1, "e": "Qué rollo = aburrido."}, {"t": "¡Qué ___ tan bonita! (playa)", "o": ["bonito", "mucho", "playa"], "a": 2, "e": "Qué + sustantivo + tan + adjetivo."}, {"t": "En la guía del ocio busco un plan para el sábado. Leo…", "o": ["la receta", "el recibo", "la cartelera"], "a": 2, "e": "La guía/cartelera tiene los planes de ocio."}]);
+makeQuiz("q-u7a",[{"t": "Mañana ___ visitar el museo. (plan decidido)", "o": ["voy a", "voy", "estoy"], "a": 0, "e": "Ir a + infinitivo."}, {"t": "___ hacer el curso de B1, pero no estoy seguro.", "o": ["Pensando", "Pienso", "Pensar"], "a": 1, "e": "Pienso + infinitivo."}, {"t": "El año que viene ___ viajar a Perú.", "o": ["quiero", "quieres", "queriendo"], "a": 0, "e": "Querer + infinitivo."}, {"t": "Hoy es lunes. «Pasado mañana» es…", "o": ["martes", "jueves", "miércoles"], "a": 2, "e": "Mañana martes; pasado mañana miércoles."}, {"t": "Ahora son las 10. Dentro de dos horas son las…", "o": ["8", "12", "11"], "a": 1, "e": "10 + 2."}, {"t": "«El mes que viene» puede ser…", "o": ["solo el día 1", "esta semana", "cualquier día del próximo mes"], "a": 2, "e": "Es todo el mes siguiente."}]);
+makeQuiz("q-u7b",[{"t": "El menú cuesta cinco euros. ¡Qué ___!", "o": ["caro", "tarde", "barato"], "a": 2, "e": "Cinco euros es barato."}, {"t": "Vivo en un barrio tranquilo y, ___, muy bonito.", "o": ["además", "o", "pero"], "a": 0, "e": "Además suma con fuerza."}, {"t": "Es un trabajo interesante, ___ está mal pagado.", "o": ["pero", "y", "además"], "a": 0, "e": "Contraste: pero."}, {"t": "Él practica deporte, pero yo ___.", "o": ["tampoco no", "nunca no", "no"], "a": 2, "e": "Pero yo no."}, {"t": "El restaurante era ___. (muy caro)", "o": ["más caro", "muy carísimo", "carísimo"], "a": 2, "e": "Superlativo en -ísimo."}, {"t": "Para decir «para empeorar las cosas» decimos…", "o": ["para colmo", "por favor", "de vez en cuando"], "a": 0, "e": "Para colmo."}]);
+makeQuiz("q-u7c",[{"t": "Participio de «romper»:", "o": ["roto", "rompado", "rompido"], "a": 0, "e": "Roto."}, {"t": "«Todavía no he acabado» significa…", "o": ["nunca terminé", "ya terminé", "sigo sin terminar"], "a": 2, "e": "Todavía no = aún pendiente."}, {"t": "«Algún día voy a dar la vuelta al mundo» es un…", "o": ["recuerdo", "consejo médico", "plan o sueño"], "a": 2, "e": "Futuro: plan."}, {"t": "Para hablar de algo que nunca vas a hacer: «Creo que no voy a ___ nunca».", "o": ["casarse", "casarme", "casado"], "a": 1, "e": "Voy a + infinitivo: casarme."}, {"t": "En «Se desperté tarde» el error es…", "o": ["tarde", "Se desperté → Se despertó", "no hay error"], "a": 1, "e": "Él/ella: se despertó."}, {"t": "Si cuentas lo que le pasó a Tristán, dices: «___ el autobús».", "o": ["Pierdo", "Perdí", "Perdió"], "a": 2, "e": "Tercera persona del indefinido."}]);
+makeQuiz("q-u8a",[{"t": "A mí ___ la cabeza.", "o": ["me duelen", "me duele", "tengo"], "a": 1, "e": "Cabeza (singular): duele."}, {"t": "A ellos ___ los oídos.", "o": ["les duele", "tienen", "les duelen"], "a": 2, "e": "Oídos (plural): duelen."}, {"t": "Tengo ___ de espalda.", "o": ["doler", "duele", "dolor"], "a": 2, "e": "Tener dolor de."}, {"t": "«Estoy resfriado» es…", "o": ["ser + adjetivo", "estar + adjetivo", "tener + nombre"], "a": 1, "e": "Estoy resfriado: estado."}, {"t": "Mi hermana ___ gripe.", "o": ["tiene", "es", "está"], "a": 0, "e": "Con nombre: tener."}, {"t": "«La cabeza me da vueltas» significa…", "o": ["tengo hambre", "estoy enfadado", "estoy mareado"], "a": 2, "e": "Da vueltas = mareo."}]);
+makeQuiz("q-u8b",[{"t": "Soy tranquilo, pero hoy ___ nervioso.", "o": ["soy", "estoy", "tengo"], "a": 1, "e": "Estado temporal: estar."}, {"t": "Mi jefe ___ una persona muy simpática.", "o": ["tiene", "está", "es"], "a": 2, "e": "Característica: ser."}, {"t": "Ahora ___ viviendo en Madrid.", "o": ["tengo", "soy", "estoy"], "a": 2, "e": "Estar + gerundio."}, {"t": "La sopa ___ muy buena. (sabor ahora)", "o": ["tiene", "es", "está"], "a": 2, "e": "Sabor en este momento: estar."}, {"t": "La película ___ muy buena. (calidad)", "o": ["tiene", "está", "es"], "a": 2, "e": "Calidad: ser."}, {"t": "Mi marido ___ alemán.", "o": ["está", "es", "tiene"], "a": 1, "e": "Nacionalidad: ser."}]);
+makeQuiz("q-u8c",[{"t": "Para dar un consejo personal: «___ hacer ejercicio».", "o": ["Debes que", "Tienes que", "Hay"], "a": 1, "e": "Tener que + infinitivo."}, {"t": "«___ hacer ejercicio» (consejo, sin que)", "o": ["Debes", "Tengo", "Tienes"], "a": 0, "e": "Deber + infinitivo."}, {"t": "Tienes que dormir ___ siete y ocho horas.", "o": ["de", "durante", "entre"], "a": 2, "e": "Entre + cantidad."}, {"t": "___ la clase, preguntamos mucho.", "o": ["Más de", "Durante", "Entre"], "a": 1, "e": "Durante + evento."}, {"t": "Para fortalecer los brazos, lo mejor es hacer…", "o": ["ojeras", "colirio", "flexiones"], "a": 2, "e": "Flexiones fortalecen los brazos."}, {"t": "Para prevenir el estrés, puedes…", "o": ["comer sal", "cruzar los brazos", "hacer yoga"], "a": 2, "e": "Yoga ayuda contra el estrés."}]);
+makeQuiz("q-u8d",[{"t": "Hacer algo antes para no tener un problema es…", "o": ["prevenir", "corregir", "combatir"], "a": 0, "e": "Prevenir."}, {"t": "Luchar contra algo que ya tengo es…", "o": ["combatir", "mejorar", "prevenir"], "a": 0, "e": "Combatir."}, {"t": "Para tener los músculos más fuertes, ___.", "o": ["corregir", "prevenir", "fortalecer"], "a": 2, "e": "Fortalecer."}, {"t": "«Fortalecer la flexibilidad» no es correcto: se dice…", "o": ["mejorar la flexibilidad", "prevenir la flexibilidad", "corregir la flexibilidad"], "a": 0, "e": "Se mejora la flexibilidad."}, {"t": "La parte que sirve para respirar son…", "o": ["los pulmones", "la piel", "el estómago"], "a": 0, "e": "Pulmones."}, {"t": "La zona entre las cejas es…", "o": ["la nuez", "el ceño", "la barbilla"], "a": 1, "e": "Ceño."}]);
+makeQuiz("q-u8e",[{"t": "Cuando estoy enfadado, ___ los brazos.", "o": ["cruzo", "levanto", "muevo"], "a": 0, "e": "Cruzar los brazos."}, {"t": "Cuando estoy nervioso, ___ las uñas.", "o": ["me toco", "me levanto", "me muerdo"], "a": 2, "e": "Morderse las uñas."}, {"t": "Frunzo el ceño cuando estoy…", "o": ["dormido", "pensativo o enfadado", "contento"], "a": 1, "e": "Fruncir el ceño."}, {"t": "El deporte que se practica con remos es…", "o": ["el boxeo", "la escalada", "el remo"], "a": 2, "e": "Remar."}, {"t": "Subir una pared o montaña es…", "o": ["nadar", "escalar", "patinar"], "a": 1, "e": "Escalar."}, {"t": "Aburrido en español significa…", "o": ["enfadado", "sin interés", "cansado"], "a": 1, "e": "Aburrido no es enfadado."}]);
+makeQuiz("q-a1a",[{"t": "Pretérito perfecto de «yo olvidar»:", "o": ["olvidado", "he olvidado", "olvidé"], "a": 1, "e": "He + participio."}, {"t": "Participio de «comer»:", "o": ["comiendo", "comado", "comido"], "a": 2, "e": "-er → -ido."}, {"t": "Participio de «hablar»:", "o": ["hablido", "hablando", "hablado"], "a": 2, "e": "-ar → -ado."}, {"t": "¿Qué has hecho hoy? Marcador del perfecto:", "o": ["el año pasado", "ayer", "hoy"], "a": 2, "e": "Hoy → perfecto."}, {"t": "«Lo he hecho muchas veces» habla de…", "o": ["frecuencia", "duración", "fecha exacta"], "a": 0, "e": "Muchas veces = frecuencia."}, {"t": "Vivo aquí ___ cuatro años. (hasta ahora)", "o": ["durante", "desde hace", "hace"], "a": 1, "e": "Desde hace + duración."}]);
+makeQuiz("q-a1b",[{"t": "Un camarero ___ ser educado.", "o": ["debe que", "tiene que", "hay que"], "a": 1, "e": "Sujeto concreto: tener que."}, {"t": "Para ser camarero ___ ser paciente.", "o": ["tiene que", "tengo que", "hay que"], "a": 2, "e": "Obligación general: hay que."}, {"t": "«Viví en Madrid cuatro años» → ahora…", "o": ["todavía vivo allí", "ya no vivo allí", "no sé"], "a": 1, "e": "Indefinido: acción terminada."}, {"t": "«Vivo en Madrid desde hace cuatro años» → ahora…", "o": ["todavía vivo allí", "ya no vivo allí", "nunca viví"], "a": 0, "e": "Presente: continúa."}, {"t": "Una persona que no ve bien las cosas fáciles es…", "o": ["valiente", "despistada", "puntual"], "a": 1, "e": "Despistado."}, {"t": "Para ser policía hay que ser…", "o": ["tímido y lento", "valiente y responsable", "despistado"], "a": 1, "e": "Cualidades de profesión."}]);
+makeQuiz("q-a1c",[{"t": "— ¿Has ido alguna vez a Perú? — Sí, ___ vez.", "o": ["ninguna", "siempre", "una"], "a": 2, "e": "Una vez."}, {"t": "Nunca ___ un premio. (ganar, yo)", "o": ["he ganado", "ganaba", "gané"], "a": 0, "e": "Nunca he ganado."}, {"t": "Ayer perdí las llaves. Es…", "o": ["indefinido", "presente", "perfecto"], "a": 0, "e": "Ayer → indefinido."}, {"t": "Esta semana ___ mucho. (trabajar, yo)", "o": ["he trabajado", "trabajaba", "trabajé"], "a": 0, "e": "Esta semana → perfecto."}, {"t": "En 2015 ___ a Madrid. (llegar, yo)", "o": ["llegaba", "he llegado", "llegué"], "a": 2, "e": "En 2015 → indefinido."}, {"t": "Mujeres valientes: una biografía suele usar…", "o": ["solo imperativo", "indefinido", "solo futuro"], "a": 1, "e": "Se cuentan hechos pasados."}]);
+makeQuiz("q-vp",[{"t": "Ayer yo ___ la cena. (hacer)", "o": ["hací", "hice", "hizo"], "a": 1, "e": "Hice."}, {"t": "Ellos ___ al cine. (ir)", "o": ["fuyeron", "fueron", "iban"], "a": 1, "e": "Fueron."}, {"t": "Ella ___ un correo. (escribir)", "o": ["escribido", "escribe", "escribió"], "a": 2, "e": "Escribió."}, {"t": "Nosotros ___ en la fiesta. (estar)", "o": ["estuvimos", "estábamos", "estamos"], "a": 0, "e": "Estuvimos."}, {"t": "Yo ___ a las ocho. (llegar)", "o": ["llegó", "llegé", "llegué"], "a": 2, "e": "Llegué (g → gu)."}, {"t": "Tú ___ muy bien el examen. (hacer)", "o": ["hacieron", "hizo", "hiciste"], "a": 2, "e": "Hiciste."}]);
+makeQuiz("q-vpr",[{"t": "Yo ___ a las siete. (levantarse)", "o": ["se levanta", "me levanto", "te levanto"], "a": 1, "e": "Reflexivo yo."}, {"t": "Ella ___ las uñas. (morderse)", "o": ["se muerde", "te muerdes", "se mordemos"], "a": 0, "e": "O → ue."}, {"t": "Yo ___ las piernas cuando estoy nervioso. (mover)", "o": ["mueve", "muevo", "movo"], "a": 1, "e": "O → ue."}, {"t": "Nosotros ___ la cabeza. (doler a)", "o": ["nos duelen", "nos duele", "nos dolemos"], "a": 1, "e": "Nos duele la cabeza."}, {"t": "Yo ___ mal. (sentirse)", "o": ["me sentio", "se siente", "me siento"], "a": 2, "e": "E → ie."}, {"t": "Tú ___ ocho horas. (dormir)", "o": ["duerme", "duermes", "dormes"], "a": 1, "e": "O → ue."}]);
+makeQuiz("q-mix",[{"t": "Para dar un consejo personal: «___ hacer ejercicio».", "o": ["Debes que", "Tienes que", "Hay"], "a": 1, "e": "Tener que + infinitivo."}, {"t": "Ahora son las 10. Dentro de dos horas son las…", "o": ["8", "11", "12"], "a": 2, "e": "10 + 2."}, {"t": "¡Qué ___ tan bonita! (playa)", "o": ["playa", "mucho", "bonito"], "a": 0, "e": "Qué + sustantivo + tan + adjetivo."}, {"t": "Las patatas ___ cortas en trozos finos.", "o": ["les", "las", "los"], "a": 1, "e": "Patatas es femenino plural: las."}, {"t": "Mi marido ___ alemán.", "o": ["tiene", "es", "está"], "a": 1, "e": "Nacionalidad: ser."}, {"t": "Para fortalecer los brazos, lo mejor es hacer…", "o": ["ojeras", "flexiones", "colirio"], "a": 1, "e": "Flexiones fortalecen los brazos."}, {"t": "Mujeres valientes: una biografía suele usar…", "o": ["solo futuro", "solo imperativo", "indefinido"], "a": 2, "e": "Se cuentan hechos pasados."}, {"t": "«Fortalecer la flexibilidad» no es correcto: se dice…", "o": ["prevenir la flexibilidad", "mejorar la flexibilidad", "corregir la flexibilidad"], "a": 1, "e": "Se mejora la flexibilidad."}, {"t": "En una cocina, el aparato donde se asa el cordero es…", "o": ["el grifo", "el horno", "la nevera"], "a": 1, "e": "Se asa en el horno."}, {"t": "Participio de «decir»:", "o": ["dicho", "dicido", "decido"], "a": 0, "e": "Dicho."}, {"t": "Participio de «escribir»:", "o": ["escriptado", "escribido", "escrito"], "a": 2, "e": "Escrito."}, {"t": "Hacer algo antes para no tener un problema es…", "o": ["combatir", "corregir", "prevenir"], "a": 2, "e": "Prevenir."}, {"t": "Mi jefe ___ una persona muy simpática.", "o": ["tiene", "está", "es"], "a": 2, "e": "Característica: ser."}, {"t": "Él practica deporte, pero yo ___.", "o": ["tampoco no", "nunca no", "no"], "a": 2, "e": "Pero yo no."}, {"t": "«Estoy resfriado» es…", "o": ["estar + adjetivo", "tener + nombre", "ser + adjetivo"], "a": 0, "e": "Estoy resfriado: estado."}, {"t": "Nunca ___ un premio. (ganar, yo)", "o": ["gané", "he ganado", "ganaba"], "a": 1, "e": "Nunca he ganado."}, {"t": "«Algún día voy a dar la vuelta al mundo» es un…", "o": ["consejo médico", "plan o sueño", "recuerdo"], "a": 1, "e": "Futuro: plan."}, {"t": "Para decir «para empeorar las cosas» decimos…", "o": ["de vez en cuando", "para colmo", "por favor"], "a": 1, "e": "Para colmo."}, {"t": "Esta semana ___ mucho. (trabajar, yo)", "o": ["trabajé", "he trabajado", "trabajaba"], "a": 1, "e": "Esta semana → perfecto."}, {"t": "Ayer perdí las llaves. Es…", "o": ["perfecto", "indefinido", "presente"], "a": 1, "e": "Ayer → indefinido."}]);
+let done=0;
+function tick(cb){
+ done+=cb.checked?1:-1;
+ document.getElementById('bar').style.width=(done/5*100)+'%';
+ document.getElementById('count').textContent=done+'/5 completado';
+}
+const AUDIOS=["Hola, Pablo, soy Irene. Te llamo para contarte mis planes de diciembre. El viernes voy a ir al teatro con mi hermana; la obra empieza a las ocho. El sábado pienso levantarme tarde y después voy a comer con mis padres en un restaurante de la plaza Mayor. El domingo quiero ir a patinar en el parque, pero no sé si va a llover. Si quieres, puedes venir con nosotros. Llámame esta noche. Un beso.", "Buenos días, Lucas. ¿Qué te pasa? — Me duele mucho la garganta y estoy afónico desde ayer. Tengo tos y también me duele la cabeza. — ¿Tienes fiebre? — Ayer tuve treinta y ocho grados, pero hoy ya no tengo. — Es un resfriado. Debes beber mucha agua y tomar infusiones con miel y limón. Tienes que dormir entre siete y ocho horas y no debes salir sin bufanda. Si dentro de tres días sigues mal, vuelve a verme.", "En mi familia, la comida de Navidad es muy importante. La preparamos entre todos. Mi madre hace la sopa y mi padre asa el cordero en el horno. Yo compro el postre: este año he comprado turrón y fruta. Mi abuela siempre cuenta historias de cuando era pequeña. Ayer fui al mercado y encontré unas gambas muy frescas; las he guardado en la nevera. Nos sentamos a la mesa a las tres y terminamos muy tarde."];
+function addReadAloud(){
+ document.querySelectorAll('.ad, .reading').forEach(el=>{
+  const b=document.createElement('button');
+  b.type='button';b.className='pbtn';b.style.cssText='margin-top:8px;padding:6px 12px';
+  const isAd=el.classList.contains('ad');
+  b.textContent=isAd?'🔊 Escuchar':'🔊 Escuchar el texto';
+  b.setAttribute('aria-label','Escuchar el texto');
+  b.onclick=()=>{
+   const c=el.cloneNode(true);
+   c.querySelectorAll('button,.l').forEach(x=>x.remove());
+   say(c.textContent.replace(/\s+/g,' ').replace(/m²/g,'metros cuadrados').replace(/€/g,'euros').trim());
+  };
+  el.appendChild(b);
+ });
+}
+addReadAloud();
+
+const RULES=[
+['\\bhize\\b','hice'],['\\bhací(?![\\p{L}])','hice'],['\\bhacieron\\b','hicieron'],['\\btenió(?![\\p{L}])|\\btenieron\\b','tuvo / tuvieron'],['\\bdijó(?![\\p{L}])|\\bdijieron\\b','dijo / dijeron'],['\\bponí(?![\\p{L}])','puse'],['\\bvení(?![\\p{L}])','vine'],['\\bsabí(?![\\p{L}])','supe'],['\\bquerí(?![\\p{L}])','quise'],['\\bestaron\\b|\\bestó(?![\\p{L}])','estuvieron / estuvo'],
+['\\bvió(?![\\p{L}])','vio'],['\\bdió(?![\\p{L}])','dio'],['\\bfué(?![\\p{L}])','fue'],['\\bfuí(?![\\p{L}])','fui'],['\\bdí(?![\\p{L}])','di'],
+['\\ba mi me\\b','a mí me'],['\\bmui\\b','muy'],['\\btambien\\b','también'],['\\bdespues\\b','después'],['\\bademas\\b','además'],['\\baqui\\b','aquí'],['\\basi\\b','así'],
+['\\bsoy (cansado|cansada|contento|contenta|enfermo|enferma)\\b','estoy cansado/a, contento/a…'],['\\bsoy \\d+ años\\b','tengo … años'],
+['\\bdesde \\w+ (años|meses|semanas|días)\\b','desde hace + cantidad de tiempo'],['\\bhace (19|20)\\d\\d\\b','desde / en + año'],
+['\\bmás mejor\\b|\\bmás bueno\\b','mejor'],['\\bmás peor\\b|\\bmás malo\\b','peor'],
+['\\bun casa\\b','una casa'],['\\bla problema\\b','el problema'],['\\bla sofá\\b','el sofá'],['\\bel mano\\b','la mano']];
+function checkText(){
+ const t=document.getElementById('chk').value;
+ const out=[];
+ RULES.forEach(r=>{const m=t.match(new RegExp(r[0],'giu'));if(m)out.push('<li><b>'+m[0]+'</b> → '+r[1]+'</li>');});
+ document.getElementById('chkout').innerHTML=out.length?'<p>Posibles errores:</p><ul class="clean">'+out.join('')+'</ul>':'<p>No encuentro estos errores comunes. Revisa también concordancia, tildes y conectores.</p>';
+}
+
+const plays={1:0,2:0,3:0};
+function playAudio(n){
+ if(plays[n]>=2)return;
+ plays[n]++;
+ document.getElementById('pcount'+n).textContent='Escuchas: '+plays[n]+'/2';
+ if(plays[n]>=2)document.getElementById('play'+n).disabled=true;
+ say(AUDIOS[n-1]);
+}
+function wcount(n){
+ const t=document.getElementById('wr'+n).value.trim();
+ const c=t?t.split(/\s+/).length:0;
+ document.getElementById('wc'+n).textContent=c+' palabras';
+}
+const oralTimers={};
+function fmt(s){return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function startOral(n){
+ if(oralTimers[n])clearInterval(oralTimers[n]);
+ let phase=0,left=60;
+ const ph=document.getElementById('ph'+n),tm=document.getElementById('tm'+n);
+ ph.textContent='Piensa (sin escribir)';tm.textContent=fmt(left);
+ oralTimers[n]=setInterval(()=>{
+  left--;tm.textContent=fmt(Math.max(left,0));
+  if(left<=0){
+   if(phase===0){phase=1;left=180;ph.textContent='¡Habla tú solo! (2-3 minutos)';tm.textContent=fmt(left);}
+   else{clearInterval(oralTimers[n]);ph.textContent='Terminado. ¿Has usado pasado, presente y futuro?';tm.textContent='0:00';}
+  }
+ },1000);
+}
+</script>
+</body></html>
