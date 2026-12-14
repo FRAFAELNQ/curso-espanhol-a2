@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="#080a18" name="theme-color"/>
+<title>Clase de Español A2 — 14/12/2026</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#080a18;--card:#171d38;--text:#f8f9ff;--muted:#b8c0dd;
+  --pink:#ff5ca8;--purple:#a56cff;--turq:#37e6d4;--yellow:#ffd34e;
+  --blue:#42a5ff;--soft:#252e50;--border:#2d385e;--ok:#4be59a;--bad:#ff6b7c;--header-border:#48598d;--header-start:#172c6c;--header-mid:#49237f;--header-end:#741c58;--header-text:#fff;--header-shadow:rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 0,#1d2b66,transparent 38%),radial-gradient(circle at 90% 0,#5a174d,transparent 35%),var(--bg);background-attachment:fixed;color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+.container{max-width:1100px;margin:auto;padding:22px 16px 60px}
+header{text-align:center;padding:26px 20px;margin-bottom:6px;border-radius:22px;border:1px solid var(--header-border);background:linear-gradient(135deg,var(--header-start),var(--header-mid) 52%,var(--header-end));box-shadow:0 18px 50px var(--header-shadow);transition:background .2s ease,border-color .2s ease,color .2s ease}
+.badge{display:inline-block;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:.82rem}
+h1{margin:10px 0 4px;font-size:clamp(1.8rem,5vw,3rem);color:var(--header-text)}
+.subtitle{color:var(--header-text);opacity:.92}
+section{display:none;padding-top:22px;scroll-margin-top:66px}
+section.active{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:18px;box-shadow:0 7px 22px color-mix(in srgb,var(--purple) 10%,transparent)}
+.card h3{margin-top:0}
+.color-title{font-size:1.25rem;font-weight:900}
+.pink{color:var(--pink)}.purple{color:var(--purple)}.turq{color:var(--turq)}.blue{color:var(--blue)}.yellow{color:var(--yellow)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+th{background:#202a4c;color:#cdbdff}
+.verb-card{margin-bottom:16px}
+.verb-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.verb{font-size:1.45rem;font-weight:900;color:var(--pink)}
+.tag{font-size:.78rem;font-weight:800;padding:4px 9px;border-radius:999px;background:var(--soft);color:#cdbdff}
+.speak{border:0;background:var(--soft);border-radius:10px;padding:7px 10px;cursor:pointer}
+.example{border-left:4px solid var(--turq);padding:9px 12px;background:color-mix(in srgb,var(--turq) 8%,var(--card));border-radius:0 12px 12px 0;margin:9px 0}
+.note{font-size:.9rem;color:var(--muted)}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:760px){.choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.choice-grid{grid-template-columns:1fr}}
+.choice{padding:12px;border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:12px;cursor:pointer;text-align:center;font-weight:700;font-size:1rem;transition:0.2s}
+.choice:hover{border-color:var(--turq)}
+.choice:disabled{cursor:default}
+.choice.correct{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card));color:var(--ok)}
+.choice.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));color:var(--bad)}
+.feedback{margin-top:12px;font-weight:800;padding:12px;border-radius:10px;display:none}
+.feedback.ok{display:block;color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card));border:1px solid var(--ok)}
+.feedback.bad{display:block;color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid var(--bad)}
+.quiz-result{margin-top:14px;padding:14px 16px;border:1px solid var(--border);border-radius:14px;background:var(--card);font-weight:800}
+.result-main{font-size:1.05rem}
+.result-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.result-stats span{padding:6px 9px;border-radius:999px;background:var(--soft);font-size:.85rem}
+.result-ok{color:var(--ok)}.result-bad{color:var(--bad)}.result-warn{color:var(--yellow)}
+.example.sayable{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.example.sayable .example-audio{flex:0 0 auto}
+
+details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;margin:9px 0}
+summary{cursor:pointer;font-weight:800}
+.progress{height:12px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:12px;border:1px solid var(--border)}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--purple),var(--turq));transition:width .3s ease}
+.small{font-size:.88rem;color:var(--muted)}
+.example.sayable{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.example.sayable .speak{flex:0 0 auto;font-size:1.05rem}
+.sound-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 12px}
+.speak:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.speak[aria-pressed="true"]{background:linear-gradient(135deg,var(--purple),var(--pink));color:#fff}
+footer{text-align:center;color:var(--muted);padding-top:30px;font-size:.82rem}
+/* Desktop compacto / janela dividida: evita que o grupo de velocidade invada o botão central. */
+@media (min-width:601px) and (max-width:1050px){
+  .header-controls{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:8px;
+  }
+  .header-controls .home-link{
+    min-width:0;
+    max-width:210px;
+    padding:0 12px;
+    font-size:.88rem;
+  }
+  .header-controls .speed-control{
+    min-width:0;
+    gap:5px;
+    justify-self:end;
+  }
+  .speed-btn{
+    min-width:64px;
+    padding:0 8px;
+    font-size:.78rem;
+  }
+}
+
+@media (min-width:601px) and (max-width:780px){
+}
+@media(max-width:600px){
+  .container{padding:14px 10px 45px}
+  th,td{padding:8px;font-size:.9rem}
+  .card{padding:15px}
+}
+
+
+.table-wrap{overflow-x:auto;border-radius:16px}
+.table-wrap table{min-width:520px}
+.mini-grid{display:flex;flex-direction:column;gap:14px}
+.mini-grid .verb-card{min-width:0}
+.mini-grid .verb-card{margin-bottom:0}
+/* Verbos trabajados: misma distribución visual del Modelo Mestre. */
+#verbos .mini-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+#verbos .mini-grid .verb-card{min-width:0;height:100%;box-sizing:border-box}
+@media(max-width:1050px){#verbos .mini-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#verbos .mini-grid{grid-template-columns:minmax(0,1fr)}}
+.form-big{font-size:1.25rem;font-weight:900;color:var(--turq);margin:10px 0 4px}
+ul.clean{margin:8px 0;padding-left:20px}ul.clean li{margin:5px 0}
+
+.mini-forms{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.mini-forms div{flex:1 1 90px;background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:7px 9px;text-align:center}
+.mini-forms small{display:block;color:var(--muted);font-size:.7rem;text-transform:uppercase}
+.mini-forms b{font-size:1.05rem;color:var(--turq)}
+
+
+/* === Template Mestre A2 — interfaz estable === */
+:root[data-theme="light"]{color-scheme:light;--bg:#f5f3ff;--card:#ffffff;--text:#1b2340;--muted:#5e6780;--soft:#e9e6f8;--border:#cfd1ea;--header-border:#aeb8df;--header-start:#dfe9ff;--header-mid:#eadfff;--header-end:#ffe0ef;--header-text:#1b2340;--header-shadow:rgba(73,55,128,.18);--blue:#397fdb;--purple:#7856d9;--turq:#159f93;--yellow:#c58d00}
+:root[data-theme="light"] .pink{color:#c52f76}:root[data-theme="light"] .purple{color:#6840bf}:root[data-theme="light"] .turq{color:#087f78}:root[data-theme="light"] .yellow{color:#946600}:root[data-theme="light"] .blue{color:#2f6fc4}
+body{transition:background .2s ease,color .2s ease}
+header{border-color:var(--header-border);background:linear-gradient(135deg,var(--header-start),var(--header-mid) 52%,var(--header-end));box-shadow:0 18px 50px var(--header-shadow)}
+header h1{color:var(--header-text)}
+header .subtitle{color:var(--header-text);opacity:.88}
+.badge{color:var(--header-text);background:color-mix(in srgb,var(--purple) 12%,transparent);border:1px solid color-mix(in srgb,var(--purple) 22%,transparent)}
+.theme-toggle,.home-link,.speed-btn{background:#ffffff;color:var(--text);border-color:#c7cbe4;box-shadow:0 3px 10px rgba(70,58,125,.08)}
+.theme-toggle:hover,.home-link:hover,.speed-btn:hover{border-color:var(--turq);box-shadow:0 4px 12px rgba(21,159,147,.14)}
+.tab-nav button{background:#ffffff;color:var(--text);border-color:#c9cce5;box-shadow:0 2px 7px rgba(70,58,125,.06)}
+.tab-nav button:hover{background:#f6f4ff;border-color:var(--turq);box-shadow:0 0 0 1px rgba(21,159,147,.18)}
+.sticky-shell{background:color-mix(in srgb,#ffffff 88%,var(--soft));border-color:#c9cce5;box-shadow:0 10px 28px rgba(87,70,145,.12)}
+.card{box-shadow:0 7px 22px rgba(87,70,145,.08)}
+.sticky-shell{
+  position:sticky;
+  top:0;
+  z-index:50;
+  background:color-mix(in srgb,var(--bg) 96%,transparent);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:7px 8px;
+  box-shadow:0 10px 28px color-mix(in srgb,var(--purple) 14%,transparent);
+  margin:8px 0 0;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+}
+/* Controles no cabeçalho e NÃO acompanham a rolagem.
+   Inicio permanece centrado · Velocidad fica à direita. */
+.header-controls{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  align-items:center;
+  gap:10px;
+  width:100%;
+  margin:14px auto 0;
+}
+.header-controls .home-link{grid-column:2;justify-self:center}
+.header-controls .speed-control{grid-column:3;justify-self:end}
+.theme-toggle,.speed-control,.home-link{border:1px solid var(--border);background:var(--card);color:var(--text)}
+.theme-toggle{
+  flex:0 0 auto;height:38px;min-width:72px;border-radius:999px;padding:0 11px;
+  display:flex;align-items:center;justify-content:center;gap:5px;cursor:pointer;font-size:.92rem;
+}
+.theme-toggle:hover,.home-link:hover,.speed-btn:hover{border-color:var(--turq)}
+.home-link{
+  flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;height:38px;
+  padding:0 14px;border-radius:12px;text-decoration:none;font-weight:850;position:relative;white-space:nowrap;
+}
+
+.speed-control{flex:0 0 auto;height:38px;display:flex;align-items:center;gap:6px;background:transparent;border:0}
+.speed-label{display:none}
+.speed-btn{
+  flex:0 0 auto;height:40px;min-width:78px;padding:0 11px;border:1px solid var(--border);
+  border-radius:999px;background:var(--card);color:var(--text);font-weight:800;cursor:pointer;white-space:nowrap;
+}
+.speed-btn.active{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-color:transparent}
+/* Menu principal: uma única linha, fixa durante a rolagem. */
+.sticky-shell{display:flex;align-items:center;gap:7px}
+.sticky-shell > .theme-toggle{flex:0 0 40px;width:40px;min-width:40px;height:40px;padding:0;border-radius:12px}
+.sticky-shell > .tab-nav{flex:1;min-width:0}
+.tab-nav{
+  display:flex;flex-wrap:nowrap;gap:7px;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;
+  padding:0;scrollbar-width:thin;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  touch-action:pan-x;
+}
+.tab-nav button{
+  flex:0 0 118px;width:118px;min-width:118px;height:40px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);border-radius:12px;cursor:pointer;font-weight:800;
+  font-size:.84rem;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:4px;
+  transition:transform .15s ease,border-color .15s ease,background .15s ease;touch-action:manipulation;
+}
+.tab-nav button:hover{border-color:var(--turq);box-shadow:0 0 0 1px color-mix(in srgb,var(--turq) 22%,transparent)}
+.tab-nav button:focus-visible,.speed-btn:focus-visible,.theme-toggle:focus-visible,.home-link:focus-visible{outline:3px solid var(--yellow);outline-offset:0}
+.tab-nav button.active{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-color:transparent}
+/* Navegação e controles — ajuste final para mobile */
+.home-nav{display:flex;justify-content:center;align-items:center;margin:22px 0 0}
+.home-nav a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 16px;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--text);text-decoration:none;font-weight:850;white-space:nowrap;transition:transform .15s ease,border-color .15s ease,background .2s ease}
+.home-nav a:hover{transform:translateY(-1px);border-color:var(--turq)}
+.home-nav a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.home-nav .bottom-home{height:40px;min-height:40px;padding:0 14px;border-radius:12px;font-weight:850}
+
+@media(max-width:600px){
+  .sticky-shell{padding:6px 7px;border-radius:14px;margin-top:7px}
+  .tab-nav{gap:6px}
+  .tab-nav button{flex-basis:112px;width:112px;min-width:112px;height:38px;font-size:.80rem}
+
+  /* Controles: Inicio al centro · Velocidad à direita */
+  .header-controls{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:6px;
+    margin-top:12px;
+    overflow:visible;
+  }
+  .header-controls .home-link{grid-column:2;justify-self:center;height:40px;min-width:0;padding:0 8px;font-size:.88rem}
+  .header-controls .speed-control{grid-column:3;justify-self:end}
+  .speed-control{height:40px;gap:3px;min-width:0;justify-content:flex-end}
+  .header-controls .speed-btn{height:36px;width:36px;min-width:36px;padding:0;border-radius:10px;font-size:0;line-height:1}
+  .header-controls .speed-btn[data-rate="0.58"]::before{content:"🐢";font-size:1rem}
+  .header-controls .speed-btn[data-rate="0.88"]::before{content:"▶";font-size:.88rem}
+  .header-controls .speed-btn[data-rate="1.12"]::before{content:"⚡";font-size:1rem}
+  .speed-label{display:none}
+
+  /* O menu permanece fixo, mas ocupa apenas uma linha horizontal */
+  .tab-nav{touch-action:pan-x;overscroll-behavior-x:contain}
+}
+@media(max-width:380px){
+  .sticky-shell > .theme-toggle{width:38px;min-width:38px;height:38px}
+  .header-controls{gap:5px}
+  .header-controls .home-link{font-size:.82rem;padding:0 6px}
+  .speed-control{gap:2px}
+  .header-controls .speed-btn{width:34px;min-width:34px;height:34px}
+  .header-controls .speed-btn[data-rate="0.58"]::before,.header-controls .speed-btn[data-rate="1.12"]::before{font-size:.9rem}
+  .header-controls .speed-btn[data-rate="0.88"]::before{font-size:.8rem}
+  .tab-nav button{flex-basis:108px;width:108px;min-width:108px;font-size:.78rem}
+}
+
+
+/* === Correção final: controles responsivos em janela PC dividida === */
+@media (min-width:601px) and (max-width:1050px){
+  .header-controls{
+    grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+    gap:14px;
+  }
+  .header-controls .home-link{
+    justify-self:center;
+    max-width:190px;
+    min-width:0;
+    padding:0 11px;
+    font-size:.86rem;
+  }
+  .header-controls .speed-control{
+    justify-self:end;
+    min-width:0;
+    gap:5px;
+  }
+  .header-controls .speed-btn{
+    width:64px;
+    min-width:64px;
+    max-width:64px;
+    padding:0 5px;
+    font-size:.76rem;
+  }
+}
+@media (min-width:601px) and (max-width:780px){
+  .header-controls{gap:10px}
+  .header-controls .home-link{max-width:175px;font-size:.82rem;padding:0 8px}
+  .header-controls .speed-control{gap:3px}
+  .header-controls .speed-btn{width:58px;min-width:58px;max-width:58px;font-size:.70rem;padding:0 3px}
+}
+
+/* === Estrutura definitiva: cabeçalho, velocidade e navegação separados === */
+.header-controls{display:none !important}
+.header-home{display:flex;justify-content:center;align-items:center;margin:14px auto 0;width:100%}
+.header-home .home-link{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border-radius:12px;text-decoration:none;font-weight:850;white-space:nowrap}
+.audio-controls{display:flex;justify-content:center;align-items:center;width:100%;margin:8px 0 8px}
+.audio-controls .speed-control{display:flex;align-items:center;justify-content:center;gap:7px;height:auto;min-width:0}
+.audio-controls .speed-btn{flex:0 0 auto;height:40px;min-width:78px;padding:0 12px;border:1px solid var(--border);border-radius:999px;background:var(--card);color:var(--text);font-weight:800;cursor:pointer;white-space:nowrap}
+.audio-controls .speed-btn.active{background:linear-gradient(135deg,var(--blue),var(--purple));color:#fff;border-color:transparent}
+.audio-controls .speed-btn:hover{border-color:var(--turq)}
+@media (max-width:600px){
+  .header-home{margin-top:12px}
+  .header-home .home-link{height:40px;padding:0 14px;font-size:.9rem}
+  .audio-controls{margin:7px 0 7px}
+  .audio-controls .speed-control{gap:5px;width:100%;justify-content:center}
+  .audio-controls .speed-btn{height:38px;min-width:0;width:auto;padding:0 11px;font-size:.82rem}
+}
+@media (max-width:380px){
+  .audio-controls .speed-control{gap:4px}
+  .audio-controls .speed-btn{height:36px;padding:0 9px;font-size:.78rem}
+}
+
+/* Áudio das formas de conjugação — versão completa */
+.mini-forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.mini-forms .mini-form-item{display:grid;grid-template-columns:1fr auto;grid-template-areas:"label audio" "form audio";align-items:center;gap:2px 8px;background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:9px 10px;text-align:left}
+.mini-forms .mini-form-item small{grid-area:label;text-transform:none}
+.mini-forms .mini-form-item b{grid-area:form;font-size:1.05rem;color:var(--turq)}
+.mini-forms .mini-form-item .form-audio{grid-area:audio;align-self:center;padding:6px 8px;border-radius:9px}
+.verb-card td .form-audio{margin-left:6px;padding:4px 7px;border-radius:8px;font-size:.9rem;vertical-align:middle}
+.verb-card .example .example-audio{margin-left:6px;padding:5px 8px;border-radius:9px;vertical-align:middle}
+.form-big .form-audio{margin-left:6px;padding:5px 8px;border-radius:9px;vertical-align:middle}
+@media (max-width:640px){
+  .mini-forms{grid-template-columns:1fr}
+  .mini-forms .mini-form-item{padding:8px 9px}
+}
+
+
+.verb-structure-guide{margin:14px 0 18px;padding:12px 14px;border:1px solid var(--border);border-radius:14px;background:var(--surface2);color:var(--text);font-size:.94rem;line-height:1.55}
+.verb-subtitle{margin:12px 0 8px;font-weight:800;color:var(--text);font-size:.9rem;letter-spacing:.01em}
+.example-label{margin:12px 0 5px;font-weight:800;color:var(--text);font-size:.88rem}
+.flashcard-link{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;padding:7px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--turq);text-decoration:none;font-weight:800;font-size:.82rem}
+.flashcard-link:hover{transform:translateY(-1px)}
+.verb-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+
+
+/* === Ajuste definitivo de Verbos === */
+#verbos .verb-card{width:100%;margin:0 0 16px}
+#verbos .conj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+#verbos .conj-item{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:10px 11px;min-width:0}
+#verbos .conj-person{font-size:.78rem;font-weight:800;color:var(--muted);margin-bottom:5px;line-height:1.3}
+#verbos .conj-form{font-size:1.08rem;font-weight:900;color:var(--turq);display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+#verbos .conj-form .form-audio{margin-left:auto}
+#verbos .mini-forms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}
+#verbos .mini-forms .mini-form-item{min-width:0;background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:10px 11px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"person audio" "form audio";align-items:center;gap:4px 8px}
+#verbos .mini-forms .mini-form-item small{grid-area:person;margin:0;text-align:left}
+#verbos .mini-forms .mini-form-item b{grid-area:form;text-align:left}
+#verbos .mini-forms .mini-form-item .form-audio{grid-area:audio;align-self:center;margin:0}
+@media(max-width:780px){#verbos .conj-grid,#verbos .mini-forms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#verbos .conj-grid,#verbos .mini-forms{grid-template-columns:1fr}#verbos .conj-item,#verbos .mini-forms .mini-form-item{padding:9px 10px}}
+
+/* === Áudio mais robusto para os exercícios === */
+.quiz-audio{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:42px;height:38px;border:1px solid var(--border);border-radius:10px;background:var(--soft);cursor:pointer}
+.quiz-audio:hover{border-color:var(--turq);transform:translateY(-1px)}
+.quiz-question{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.quiz-question p{flex:1;min-width:0;margin:8px 0}.quiz-question .question-audio{white-space:nowrap;font-weight:800}
+.quiz-option{display:flex;align-items:stretch;gap:6px;min-width:0}
+.quiz-option .choice{flex:1;min-width:0}
+.quiz-audio{flex:0 0 auto;padding:7px 10px;color:var(--text);background:var(--soft);border:1px solid var(--border);border-radius:10px;cursor:pointer}
+.quiz-audio:hover{border-color:var(--turq)}
+
+
+
+/* Aula 01/10: componentes específicos de la lección, sin alterar el Modelo Mestre */
+.pending{margin-top:14px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--yellow) 9%,var(--card));border:1px solid color-mix(in srgb,var(--yellow) 35%,var(--border))}
+.activity-list p{margin:10px 0}
+#vocab .grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:14px}
+#vocab .card{min-width:0;overflow:hidden}
+#vocab .table-wrap{width:100%;min-width:0;overflow-x:visible}
+#vocab .table-wrap .num-table{width:100%;min-width:0;table-layout:fixed}
+#vocab .num-table td{padding:7px 10px}
+#vocab .num-table td.n{width:64px;white-space:nowrap;font-weight:900;color:var(--yellow);font-variant-numeric:tabular-nums}
+#vocab .num-table td:not(.n){overflow-wrap:anywhere;word-break:normal}
+#vocab .color-title{margin-bottom:10px}
+@media(max-width:700px){#vocab .grid{grid-template-columns:1fr}#vocab .num-table td{padding:7px 8px}#vocab .num-table td.n{width:52px}}
+@media(max-width:420px){#vocab .card{padding:12px}#vocab .num-table td{padding:7px 5px;font-size:.88rem}#vocab .num-table td.n{width:44px}}
+
+
+/* Miles y millones: misma presentación tabular que Centenas, con columna numérica automática */
+#vocab .miles-table{width:100%;min-width:0;table-layout:auto;border-collapse:collapse}
+#vocab .miles-table tr{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:18px;align-items:center}
+#vocab .miles-table td{display:block;box-sizing:border-box;min-width:0;width:auto;vertical-align:middle;padding:7px 10px}
+/* Sobrescreve a largura fixa genérica de .num-table: a coluna numérica deve crescer conforme a cifra. */
+#vocab .miles-table.num-table td.n{width:max-content;min-width:max-content;max-width:none;white-space:nowrap;padding-right:0;font-weight:900;color:var(--yellow);font-variant-numeric:tabular-nums}
+#vocab .miles-table td:not(.n){white-space:normal;overflow-wrap:anywhere;word-break:normal}
+#vocab .miles-table .vocab-speak{margin-left:7px}
+@media(max-width:700px){#vocab .miles-table tr{column-gap:14px}#vocab .miles-table td{padding:7px 8px}}
+@media(max-width:420px){#vocab .miles-table tr{column-gap:10px}#vocab .miles-table td{padding:7px 5px;font-size:.88rem}#vocab .miles-table.num-table td.n{width:max-content;min-width:max-content;padding-right:0}#vocab .miles-table .vocab-speak{margin-left:4px}}
+
+/* Audio compacto del vocabulario: icono junto a cada número/expresión */
+#vocab .vocab-speak{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;margin-left:7px;padding:4px 7px;min-width:30px;min-height:28px;border:0;border-radius:9px;background:var(--button, #263154);color:var(--text);cursor:pointer;font-size:.9rem;line-height:1}
+#vocab .vocab-speak:hover{filter:brightness(1.18)}
+#vocab .num-table td:not(.n){overflow-wrap:anywhere}
+@media(max-width:420px){#vocab .vocab-speak{margin-left:4px;padding:3px 5px;min-width:27px;min-height:26px}}
+
+
+/* Botones de Flashcards: patrón del Modelo Mestre 30/09/2026 */
+.flashcard-link{display:inline-flex;align-items:center;gap:6px;margin:10px 0 2px;padding:7px 10px;border-radius:10px;border:1px solid var(--border);background:var(--surface2);color:var(--turq);text-decoration:none;font-weight:800;font-size:.82rem}
+.flashcard-link:hover{transform:translateY(-1px)}
+.verb-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+</style>
+<style id="verb-audio-only-addition">
+#verbos .speak-inline{display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:30px;margin-left:6px;padding:4px 8px;border:0;border-radius:10px;background:#263154;color:#fff;cursor:pointer;vertical-align:middle;font-size:14px;}
+#verbos td .speak-inline{min-width:26px;min-height:25px;padding:2px 5px;margin-left:4px;}
+#verbos .speak-inline:focus-visible{outline:2px solid #32e4d0;outline-offset:2px;}
+
+/* Ejercicios: interacción alineada con el Modelo Mestre del 30/09/2026 */
+.quiz-all{display:grid;gap:12px}
+.quiz-question{border:1px solid var(--border,#303b63);border-radius:14px;padding:14px;background:rgba(30,40,72,.45)}
+.quiz-question-head{display:flex;align-items:flex-start;gap:10px;justify-content:space-between}
+.quiz-question-head p{margin:0;flex:1}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.quiz-option{display:flex;align-items:stretch;gap:6px;min-width:0}
+.quiz-option .choice{flex:1;min-width:0}
+.quiz-audio{flex:0 0 auto;border:0;border-radius:10px;padding:8px 10px;background:#252f52;color:inherit;cursor:pointer}
+.check-all{margin-top:12px;border:1px solid #394875;border-radius:10px;padding:10px 16px;background:#202b4c;color:inherit;font-weight:700;cursor:pointer}
+.quiz-result{margin-top:12px;border:1px solid var(--border,#303b63);border-radius:14px;padding:14px}
+.result-main{font-weight:800;margin-bottom:10px}.result-stats{display:flex;gap:8px;flex-wrap:wrap}
+.result-stats span{padding:8px 10px;border-radius:999px;background:#252f52;font-weight:700}
+.result-ok{color:#43e9a0}.result-bad{color:#ff5e83}.result-warn{color:#ffc857}
+.choice.selected{outline:2px solid #37d8d0}.choice.correct{border-color:#39d99a}.choice.wrong{border-color:#ff5e83}
+@media(max-width:700px){.choice-grid{grid-template-columns:1fr}}
+
+/* Correção de estrutura dos exercícios: enunciado, alternativas e feedback em blocos separados */
+.quiz-all{display:flex;flex-direction:column;gap:14px;min-width:0;width:100%}
+.quiz-question{display:block;min-width:0;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.quiz-question-head{display:flex;align-items:flex-start;gap:10px;width:100%;min-width:0}
+.quiz-question-head p{flex:1 1 auto;min-width:0;margin:8px 0;overflow-wrap:anywhere;word-break:normal}
+.quiz-question-head .quiz-audio{flex:0 0 auto}
+.quiz-question .choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;min-width:0;margin-top:12px}
+.quiz-question .quiz-option{display:flex;min-width:0;width:100%;max-width:100%}
+.quiz-question .choice{display:block;width:100%;min-width:0;max-width:100%;height:100%;white-space:normal;overflow-wrap:anywhere;word-break:normal;box-sizing:border-box}
+.quiz-question .feedback{width:100%;min-width:0;box-sizing:border-box;overflow-wrap:anywhere}
+@media(max-width:760px){.quiz-question .choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.quiz-question .choice-grid{grid-template-columns:minmax(0,1fr)}.quiz-question-head{gap:8px}.quiz-question .choice{padding:10px}}
+
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<span class="badge">EOI · Español A2 · Clase individual</span>
+<h1>Ficha Interactiva — 14/12/2026</h1>
+<div class="subtitle">Pretérito imperfecto, todavía y ya no, y etapas de la vida</div>
+<div class="subtitle" style="font-size:.9rem;margin-top:6px">📖 Libro: Aula Plus 3 · pp. 14, 16, 123 y 124</div>
+<div class="header-home"><a aria-label="Volver al inicio del curso" class="home-link" href="index.html">🏠 Volver al inicio</a></div>
+</header>
+<div aria-label="Controles de velocidad de pronunciación" class="audio-controls"><div class="speed-control">
+<button aria-label="Velocidad lenta" class="speed-btn" data-rate="0.58" title="Velocidad lenta" type="button">🐢 Lento</button>
+<button aria-label="Velocidad normal" class="speed-btn active" data-rate="0.88" title="Velocidad normal" type="button">▶ Normal</button>
+<button aria-label="Velocidad rápida" class="speed-btn" data-rate="1.12" title="Velocidad rápida" type="button">⚡ Rápido</button>
+</div></div>
+<div aria-label="Navegación de la clase" class="sticky-shell">
+<button aria-label="Cambiar al modo claro" aria-pressed="true" class="theme-toggle" title="Cambiar al modo claro" type="button">🌙</button>
+<div aria-label="Secciones de la clase" class="tab-nav" role="tablist">
+<button aria-controls="resumen" aria-selected="true" class="active" data-tab="resumen" id="tab-resumen" role="tab">📚 Resumen</button>
+<button aria-controls="vocab" aria-selected="false" data-tab="vocab" id="tab-vocab" role="tab">📝 Vocabulario</button>
+<button aria-controls="gram" aria-selected="false" data-tab="gram" id="tab-gram" role="tab">🧠 Gramática</button>
+<button aria-controls="verbos" aria-selected="false" data-tab="verbos" id="tab-verbos" role="tab">🔤 Verbos</button>
+<button aria-controls="ex" aria-selected="false" data-tab="ex" id="tab-ex" role="tab">✏️ Ejercicios</button>
+<button aria-controls="practica" aria-selected="false" data-tab="practica" id="tab-practica" role="tab">🎯 Práctica</button>
+</div></div>
+<section aria-labelledby="tab-resumen" class="active" id="resumen" role="tabpanel" tabindex="0"><div class="grid">
+<div class="card"><div class="color-title pink">1. Avisos de Luisa</div><p>Las notas del examen se verán <b>el miércoles</b>. Esta es la última semana: <b>el martes 22 de diciembre</b> es el último día de clase. Ese día hay una charla voluntaria sobre la Navidad en el cine español, con una antigua profesora de la escuela (unos 45 minutos, a las 17:30). <i>Fechas y horas según el audio; confírmalas con Luisa.</i></p></div>
+<div class="card"><div class="color-title purple">2. Certificado y nuevo tiempo</div><p>Esta semana vemos el <b>pretérito imperfecto</b> porque el examen de certificado lo exige. En el certificado la prueba oral <b>no es un monólogo</b>: hay una interacción con el profesor a partir de una tarjeta con una situación.</p></div>
+<div class="card"><div class="color-title turq">3. Página 14, ejercicio 4 (A y B)</div><p>«Las fotos de la abuela». Escuchamos el audio, hicimos el apartado B (subrayar los verbos en <b>imperfecto</b>) y lo corregimos con Luisa. El imperfecto sirve para <b>describir y hablar de costumbres, hábitos y circunstancias</b> en el pasado.</p></div>
+<div class="card"><div class="color-title yellow">4. Gramática en la tele</div><p>Luisa proyectó la forma del imperfecto y preguntó a cada alumno con las <b>fichas de verbos</b>: <i>despedirse, repartir, casarse, traducir, vestirse, conducir, construir, dormir…</i></p></div>
+<div class="card"><div class="color-title pink">5. Página 124, ejercicio 4</div><p>Leímos y escribimos cuatro descripciones: un maestro, un juguete, un amigo de la infancia y un lugar al que ibas de pequeño/a. Después las comparamos con el compañero y las dijimos en voz alta.</p></div>
+<div class="card"><div class="color-title purple">6. Página 16, ejercicio 6 (A, B y C)</div><p>Datos de la vida de un pintor famoso, ordenados por etapas: <b>infancia, juventud y madurez</b>. Marcadores: <i>de niño, cuando vivía…, a los 40 años, entre los 56 y los 70 años</i>. El apartado C (tres frases sobre tu vida) se termina en casa y se corrige mañana.</p></div>
+<div class="card"><div class="color-title turq">7. Todavía y ya no</div><p>Con el imperfecto: <b>todavía</b> = ahora también; <b>ya no</b> = ahora no. Ejemplos: <i>Era mi amiga y todavía es mi amiga. / Ya no somos amigas.</i></p></div>
+<div class="card"><div class="color-title yellow">8. Tarea para casa</div><p><b>Página 123, ejercicios 2 y 3</b> (del PDF de ejercicios extra): completar el imperfecto regular y los tres irregulares. También queda el apartado C de la página 16.</p></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>⭐ Frases clave de la clase</h3>
+<div class="sound-bar"><span class="small">🔊 Toca el botón de cada frase para escucharla.</span></div>
+<div class="example"><b>Cuando era niño, iba a un parque con mis abuelos.</b></div><div class="example"><b>Mi primera maestra tenía el pelo rojo y era muy cariñosa.</b></div><div class="example"><b>Antes no nos hacíamos tantas fotos como ahora.</b></div><div class="example"><b>Todavía somos amigos.</b></div><div class="example"><b>Ya no vivo en esa casa.</b></div><div class="example"><b>De niña, me mordía las uñas.</b></div>
+</div>
+<div class="card" style="margin-top:14px"><h3>📋 Actividades de la clase</h3>
+<div class="activity-list">
+<p><b>✓ Página 14, ejercicio 4 (A y B)</b><br/>Audio y corrección.</p>
+<p><b>✓ Gramática: pretérito imperfecto</b><br/>Preguntas individuales con las fichas de verbos.</p>
+<p><b>✓ Página 124, ejercicio 4</b><br/>Cuatro descripciones del pasado.</p>
+<p><b>✓ Página 16, ejercicio 6 (A, B y C)</b><br/>Etapas de la vida y marcadores de tiempo.</p>
+<p><b>📝 Tarea: página 123, ejercicios 2 y 3</b></p>
+</div>
+<div class="note" style="margin-top:14px">📢 El apartado C de la página 16 se corrige en la próxima clase.</div></div></section>
+
+<section aria-labelledby="tab-vocab" id="vocab" role="tabpanel" tabindex="0"><h2>📝 Vocabulario</h2><div class="grid">
+<div class="card"><div class="color-title pink">Las fotos de la abuela</div><ul class="clean"><li><b>una caseta</b>: cabina para cambiarse de ropa en la playa.</li><li><b>un bañador</b>: ropa para bañarse.</li><li><b>cambiarse de ropa</b></li><li><b>estar de moda</b> / <b>no estar de moda</b></li><li><b>un fotógrafo</b>, <b>hacerse fotos</b></li><li><b>ponerse la mejor ropa</b></li></ul><div class="example"><b>No estar morena estaba de moda.</b></div><div class="example"><b>Nos poníamos la mejor ropa para ir al fotógrafo.</b></div></div>
+<div class="card"><div class="color-title purple">Describir a una persona</div><ul class="clean"><li><b>moderno/a</b>, <b>cariñoso/a</b>, <b>divertido/a</b></li><li><b>travieso/a</b>: un niño que hace muchas travesuras.</li><li><b>llevar pendientes / gafas</b></li><li><b>rubio/a</b>, <b>moreno/a</b>, <b>pelirrojo/a</b></li><li><b>tener el pelo largo / corto</b></li><li><b>las mejillas</b></li></ul><div class="note"><b>Llevar</b> + ropa o complementos describe el aspecto: <i>Llevaba gafas.</i></div></div>
+<div class="card"><div class="color-title turq">Juguetes y juegos</div><ul class="clean"><li><b>un peluche</b>, <b>un conejo</b>, <b>una muñeca</b></li><li><b>jugar al escondite</b></li><li><b>un tren</b> (de juguete)</li><li><b>un columpio</b>, <b>un estanque</b>, <b>un pato</b></li></ul><div class="example"><b>Cuando era pequeño, jugábamos al escondite.</b></div><div class="example"><b>Tenía un conejo de peluche.</b></div></div>
+<div class="card"><div class="color-title yellow">Etapas de la vida</div><ul class="clean"><li><b>la infancia</b> / <b>de niño/a</b></li><li><b>la adolescencia</b> / <b>de adolescente</b></li><li><b>la juventud</b> / <b>de joven</b></li><li><b>la madurez</b></li><li><b>la vejez</b></li></ul><div class="note"><b>De niño</b> = <b>cuando era niño</b>. Lo mismo con <i>de niña, de joven, de adolescente</i>.</div></div>
+<div class="card"><div class="color-title pink">Marcadores del pasado</div><ul class="clean"><li><b>cuando era niño/a</b>, <b>cuando tenía 10 años</b></li><li><b>a los 18 años</b>, <b>a los 40 años</b></li><li><b>en aquella época</b>, <b>en aquellos tiempos</b></li><li><b>entonces</b>, <b>antes</b></li><li><b>cuando estudiaba en la universidad</b></li></ul><div class="note">«<b>Entre los 56 y los 70 años</b>» puede ir con imperfecto o con indefinido según el contexto. Luisa recomienda no usarlo todavía.</div></div>
+<div class="card"><div class="color-title purple">Artistas famosos de la clase</div><ul class="clean"><li><b>Picasso</b>, <b>Dalí</b>, <b>Miró</b> (españoles)</li><li><b>Botero</b> (colombiano; esculturas en Madrid)</li><li><b>el teatro-museo de Dalí</b> en Figueres</li><li><b>la Residencia de Estudiantes</b> de Madrid</li></ul></div>
+</div></section>
+
+<section aria-labelledby="tab-gram" id="gram" role="tabpanel" tabindex="0"><h2>🧠 Gramática</h2><div class="grid">
+<div class="card" style="grid-column:1/-1"><div class="color-title pink">El pretérito imperfecto: formas regulares</div>
+<div class="conj-grid"><div class="conj-item"><div class="conj-person">-AR (cantar)</div><div class="conj-form">cantaba, cantabas, cantaba, cantábamos, cantabais, cantaban</div></div><div class="conj-item"><div class="conj-person">-ER (comer)</div><div class="conj-form">comía, comías, comía, comíamos, comíais, comían</div></div><div class="conj-item"><div class="conj-person">-IR (vivir)</div><div class="conj-form">vivía, vivías, vivía, vivíamos, vivíais, vivían</div></div></div><ul class="clean"><li>Los verbos en <b>-er</b> y en <b>-ir</b> tienen las mismas terminaciones.</li><li>La primera y la tercera persona del singular son iguales: <b>yo cantaba / él cantaba</b>.</li><li><b>No hay cambios en la raíz</b>: dormir → dormía, pensar → pensaba, pedir → pedía, volver → volvía.</li><li>Los reflexivos mantienen el pronombre: <b>me acostaba, te casabas, se despedía</b>.</li></ul><div class="note">Luisa dijo que lo más difícil del español es el <b>presente</b> y el <b>indefinido</b>. El imperfecto es mucho más sencillo.</div></div>
+<div class="card" style="grid-column:1/-1"><div class="color-title turq">Solo tres irregulares</div>
+<div class="conj-grid"><div class="conj-item"><div class="conj-person">SER</div><div class="conj-form">era, eras, era, éramos, erais, eran</div></div><div class="conj-item"><div class="conj-person">IR</div><div class="conj-form">iba, ibas, iba, íbamos, ibais, iban</div></div><div class="conj-item"><div class="conj-person">VER</div><div class="conj-form">veía, veías, veía, veíamos, veíais, veían</div></div></div><div class="example"><b>Cuando éramos niños, íbamos a la playa.</b></div><div class="example"><b>Mi abuelo era muy elegante.</b></div><div class="example"><b>Veíamos la tele todas las tardes.</b></div></div>
+<div class="card"><div class="color-title yellow">¿Para qué se usa? Tres usos</div><ul class="clean"><li><b>Describir</b> en el pasado: personas, cosas y lugares.</li><li><b>Costumbres y hábitos</b>: cosas que repetías.</li><li><b>Circunstancias</b> de un momento: dónde estabas, cómo era la situación.</li></ul><div class="example"><b>Tenía el pelo muy largo.</b></div><div class="example"><b>Iba al gimnasio dos veces por semana.</b></div><div class="example"><b>Ayer estaba en el cine.</b></div><div class="note">No se usa para una acción que ocurrió <b>una vez</b>: <i>Ayer fui al cine</i> (indefinido).</div></div>
+<div class="card"><div class="color-title pink">Ser y estar en imperfecto</div><ul class="clean"><li><b>Era</b> + característica: <i>era alta, era traviesa</i>.</li><li><b>Estaba</b> + estado: <i>estaba nerviosa, estaba en el cine</i>.</li><li>Para decir «a veces estaba nervioso», usa <b>estar</b>. Para «siempre era traviesa», usa <b>ser</b>.</li></ul><div class="example"><b>La comida estaba buena.</b></div><div class="example"><b>El hotel era bonito.</b></div></div>
+<div class="card"><div class="color-title turq">Todavía y ya no</div><ul class="clean"><li><b>Todavía</b> + presente = ahora también.</li><li><b>Ya no</b> + presente = ahora no.</li><li>En español no se dice «no somos amigas más»: se dice <b>ya no somos amigas</b>.</li></ul><div class="example"><b>Antes era mi amiga y todavía es mi amiga.</b></div><div class="example"><b>Antes comíamos caracoles, pero ya no.</b></div><div class="note">Con el pretérito perfecto: <i>¿Has hecho la cama? – Sí, ya la he hecho. / No, todavía no la he hecho.</i></div></div>
+<div class="card"><div class="color-title yellow">Cuando + imperfecto</div><ul class="clean"><li><b>De niño</b> = cuando era niño.</li><li>Cuando un período de la vida no tiene nombre, usamos <b>cuando + imperfecto</b>: cuando estudiaba en la universidad, cuando trabajaba en Brasil.</li><li><b>A los 40 años</b> + imperfecto: lo que hacías o cómo vivías en esa época.</li></ul><div class="example"><b>Cuando estudiaba en la universidad, salía mucho.</b></div><div class="example"><b>A los 40 años trabajaba muchísimo.</b></div></div>
+</div></section>
+
+<section aria-labelledby="tab-verbos" id="verbos" role="tabpanel" tabindex="0"><h2>🔤 Verbos de la clase</h2><p class="small">Verbos nuevos añadidos a los <a href="flashcards-verbos-a2.html">flashcards →</a></p><div class="verb-card card" id="verb-repartir" style="margin:18px 0 22px;padding:18px 20px;border-radius:22px"><div class="verb-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="verb" style="font-size:1.55rem">repartir</span><span class="tag">regular -ir</span><button aria-label="Escuchar repartir" class="speak" onclick="say('repartir')" type="button">🔊</button></div><h4 style="margin:16px 0 10px">🔄 Presente</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">reparto <button aria-label="Escuchar reparto" class="speak-inline" onclick="say('reparto')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">repartes <button aria-label="Escuchar repartes" class="speak-inline" onclick="say('repartes')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">reparte <button aria-label="Escuchar reparte" class="speak-inline" onclick="say('reparte')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">repartimos <button aria-label="Escuchar repartimos" class="speak-inline" onclick="say('repartimos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">repartís <button aria-label="Escuchar repartís" class="speak-inline" onclick="say('repartís')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">reparten <button aria-label="Escuchar reparten" class="speak-inline" onclick="say('reparten')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🔄 Pretérito indefinido</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">repartí <button aria-label="Escuchar repartí" class="speak-inline" onclick="say('repartí')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">repartiste <button aria-label="Escuchar repartiste" class="speak-inline" onclick="say('repartiste')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">repartió <button aria-label="Escuchar repartió" class="speak-inline" onclick="say('repartió')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">repartimos <button aria-label="Escuchar repartimos" class="speak-inline" onclick="say('repartimos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">repartisteis <button aria-label="Escuchar repartisteis" class="speak-inline" onclick="say('repartisteis')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">repartieron <button aria-label="Escuchar repartieron" class="speak-inline" onclick="say('repartieron')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🗨️ Frases de ejemplo</h4><div style="display:grid;gap:10px"><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Repartimos los papeles entre todos.</span><button aria-label="Escuchar" class="speak" onclick="say('Repartimos los papeles entre todos')" type="button">🔊</button></div><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Mi madre reparte los dulces.</span><button aria-label="Escuchar" class="speak" onclick="say('Mi madre reparte los dulces')" type="button">🔊</button></div></div><p class="note" style="margin-top:14px">Imperfecto: repartía, repartías, repartía… Participio: repartido.</p><div style="margin-top:14px"><a class="flashcard-link" href="flashcards-verbos-a2.html#repartir" title="Ver este verbo en Flashcards">📚 Ver repartir en Flashcards</a></div></div><div class="verb-card card" id="verb-competir" style="margin:18px 0 22px;padding:18px 20px;border-radius:22px"><div class="verb-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="verb" style="font-size:1.55rem">competir</span><span class="tag">e → i</span><button aria-label="Escuchar competir" class="speak" onclick="say('competir')" type="button">🔊</button></div><h4 style="margin:16px 0 10px">🔄 Presente</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">compito <button aria-label="Escuchar compito" class="speak-inline" onclick="say('compito')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">compites <button aria-label="Escuchar compites" class="speak-inline" onclick="say('compites')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">compite <button aria-label="Escuchar compite" class="speak-inline" onclick="say('compite')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">competimos <button aria-label="Escuchar competimos" class="speak-inline" onclick="say('competimos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">competís <button aria-label="Escuchar competís" class="speak-inline" onclick="say('competís')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">compiten <button aria-label="Escuchar compiten" class="speak-inline" onclick="say('compiten')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🔄 Pretérito indefinido</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">competí <button aria-label="Escuchar competí" class="speak-inline" onclick="say('competí')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">competiste <button aria-label="Escuchar competiste" class="speak-inline" onclick="say('competiste')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">compitió <button aria-label="Escuchar compitió" class="speak-inline" onclick="say('compitió')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">competimos <button aria-label="Escuchar competimos" class="speak-inline" onclick="say('competimos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">competisteis <button aria-label="Escuchar competisteis" class="speak-inline" onclick="say('competisteis')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">compitieron <button aria-label="Escuchar compitieron" class="speak-inline" onclick="say('compitieron')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🗨️ Frases de ejemplo</h4><div style="display:grid;gap:10px"><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Compito con mi hermano en todo.</span><button aria-label="Escuchar" class="speak" onclick="say('Compito con mi hermano en todo')" type="button">🔊</button></div><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Compitieron en la final.</span><button aria-label="Escuchar" class="speak" onclick="say('Compitieron en la final')" type="button">🔊</button></div></div><p class="note" style="margin-top:14px">Cambia e → i como pedir. Imperfecto: competía. Participio: competido.</p><div style="margin-top:14px"><a class="flashcard-link" href="flashcards-verbos-a2.html#competir" title="Ver este verbo en Flashcards">📚 Ver competir en Flashcards</a></div></div><div class="verb-card card" id="verb-producir" style="margin:18px 0 22px;padding:18px 20px;border-radius:22px"><div class="verb-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="verb" style="font-size:1.55rem">producir</span><span class="tag">irregular -cir</span><button aria-label="Escuchar producir" class="speak" onclick="say('producir')" type="button">🔊</button></div><h4 style="margin:16px 0 10px">🔄 Presente</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">produzco <button aria-label="Escuchar produzco" class="speak-inline" onclick="say('produzco')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">produces <button aria-label="Escuchar produces" class="speak-inline" onclick="say('produces')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">produce <button aria-label="Escuchar produce" class="speak-inline" onclick="say('produce')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">producimos <button aria-label="Escuchar producimos" class="speak-inline" onclick="say('producimos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">producís <button aria-label="Escuchar producís" class="speak-inline" onclick="say('producís')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">producen <button aria-label="Escuchar producen" class="speak-inline" onclick="say('producen')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🔄 Pretérito indefinido</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">produje <button aria-label="Escuchar produje" class="speak-inline" onclick="say('produje')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">produjiste <button aria-label="Escuchar produjiste" class="speak-inline" onclick="say('produjiste')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">produjo <button aria-label="Escuchar produjo" class="speak-inline" onclick="say('produjo')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">produjimos <button aria-label="Escuchar produjimos" class="speak-inline" onclick="say('produjimos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">produjisteis <button aria-label="Escuchar produjisteis" class="speak-inline" onclick="say('produjisteis')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">produjeron <button aria-label="Escuchar produjeron" class="speak-inline" onclick="say('produjeron')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🗨️ Frases de ejemplo</h4><div style="display:grid;gap:10px"><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Esta fábrica produce coches.</span><button aria-label="Escuchar" class="speak" onclick="say('Esta fábrica produce coches')" type="button">🔊</button></div><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Produjeron una película muy buena.</span><button aria-label="Escuchar" class="speak" onclick="say('Produjeron una película muy buena')" type="button">🔊</button></div></div><p class="note" style="margin-top:14px">Como conducir y traducir. Imperfecto regular: producía. Participio: producido.</p><div style="margin-top:14px"><a class="flashcard-link" href="flashcards-verbos-a2.html#producir" title="Ver este verbo en Flashcards">📚 Ver producir en Flashcards</a></div></div><div class="verb-card card" id="verb-maquillarse" style="margin:18px 0 22px;padding:18px 20px;border-radius:22px"><div class="verb-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="verb" style="font-size:1.55rem">maquillarse</span><span class="tag">reflexivo</span><button aria-label="Escuchar maquillarse" class="speak" onclick="say('maquillarse')" type="button">🔊</button></div><h4 style="margin:16px 0 10px">🔄 Presente</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">me maquillo <button aria-label="Escuchar me maquillo" class="speak-inline" onclick="say('me maquillo')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">te maquillas <button aria-label="Escuchar te maquillas" class="speak-inline" onclick="say('te maquillas')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">se maquilla <button aria-label="Escuchar se maquilla" class="speak-inline" onclick="say('se maquilla')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">nos maquillamos <button aria-label="Escuchar nos maquillamos" class="speak-inline" onclick="say('nos maquillamos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">os maquilláis <button aria-label="Escuchar os maquilláis" class="speak-inline" onclick="say('os maquilláis')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">se maquillan <button aria-label="Escuchar se maquillan" class="speak-inline" onclick="say('se maquillan')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🔄 Pretérito indefinido</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">me maquillé <button aria-label="Escuchar me maquillé" class="speak-inline" onclick="say('me maquillé')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">te maquillaste <button aria-label="Escuchar te maquillaste" class="speak-inline" onclick="say('te maquillaste')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">se maquilló <button aria-label="Escuchar se maquilló" class="speak-inline" onclick="say('se maquilló')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">nos maquillamos <button aria-label="Escuchar nos maquillamos" class="speak-inline" onclick="say('nos maquillamos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">os maquillasteis <button aria-label="Escuchar os maquillasteis" class="speak-inline" onclick="say('os maquillasteis')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">se maquillaron <button aria-label="Escuchar se maquillaron" class="speak-inline" onclick="say('se maquillaron')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🗨️ Frases de ejemplo</h4><div style="display:grid;gap:10px"><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Me maquillo antes de salir.</span><button aria-label="Escuchar" class="speak" onclick="say('Me maquillo antes de salir')" type="button">🔊</button></div><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Se maquillaba mucho de joven.</span><button aria-label="Escuchar" class="speak" onclick="say('Se maquillaba mucho de joven')" type="button">🔊</button></div></div><p class="note" style="margin-top:14px">Reflexivo regular. Imperfecto: me maquillaba. Participio: maquillado.</p><div style="margin-top:14px"><a class="flashcard-link" href="flashcards-verbos-a2.html#maquillarse" title="Ver este verbo en Flashcards">📚 Ver maquillarse en Flashcards</a></div></div><div class="verb-card card" id="verb-bañarse" style="margin:18px 0 22px;padding:18px 20px;border-radius:22px"><div class="verb-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="verb" style="font-size:1.55rem">bañarse</span><span class="tag">reflexivo</span><button aria-label="Escuchar bañarse" class="speak" onclick="say('bañarse')" type="button">🔊</button></div><h4 style="margin:16px 0 10px">🔄 Presente</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">me baño <button aria-label="Escuchar me baño" class="speak-inline" onclick="say('me baño')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">te bañas <button aria-label="Escuchar te bañas" class="speak-inline" onclick="say('te bañas')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">se baña <button aria-label="Escuchar se baña" class="speak-inline" onclick="say('se baña')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">nos bañamos <button aria-label="Escuchar nos bañamos" class="speak-inline" onclick="say('nos bañamos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">os bañáis <button aria-label="Escuchar os bañáis" class="speak-inline" onclick="say('os bañáis')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">se bañan <button aria-label="Escuchar se bañan" class="speak-inline" onclick="say('se bañan')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🔄 Pretérito indefinido</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">me bañé <button aria-label="Escuchar me bañé" class="speak-inline" onclick="say('me bañé')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">te bañaste <button aria-label="Escuchar te bañaste" class="speak-inline" onclick="say('te bañaste')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">se bañó <button aria-label="Escuchar se bañó" class="speak-inline" onclick="say('se bañó')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">nos bañamos <button aria-label="Escuchar nos bañamos" class="speak-inline" onclick="say('nos bañamos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">os bañasteis <button aria-label="Escuchar os bañasteis" class="speak-inline" onclick="say('os bañasteis')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">se bañaron <button aria-label="Escuchar se bañaron" class="speak-inline" onclick="say('se bañaron')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🗨️ Frases de ejemplo</h4><div style="display:grid;gap:10px"><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Nos bañábamos en el mar.</span><button aria-label="Escuchar" class="speak" onclick="say('Nos bañábamos en el mar')" type="button">🔊</button></div><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Me baño todas las noches.</span><button aria-label="Escuchar" class="speak" onclick="say('Me baño todas las noches')" type="button">🔊</button></div></div><p class="note" style="margin-top:14px">Reflexivo regular. Imperfecto: nos bañábamos. Participio: bañado.</p><div style="margin-top:14px"><a class="flashcard-link" href="flashcards-verbos-a2.html#bañarse" title="Ver este verbo en Flashcards">📚 Ver bañarse en Flashcards</a></div></div><div class="verb-card card" id="verb-cambiarse" style="margin:18px 0 22px;padding:18px 20px;border-radius:22px"><div class="verb-head" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><span class="verb" style="font-size:1.55rem">cambiarse</span><span class="tag">reflexivo</span><button aria-label="Escuchar cambiarse" class="speak" onclick="say('cambiarse')" type="button">🔊</button></div><h4 style="margin:16px 0 10px">🔄 Presente</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">me cambio <button aria-label="Escuchar me cambio" class="speak-inline" onclick="say('me cambio')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">te cambias <button aria-label="Escuchar te cambias" class="speak-inline" onclick="say('te cambias')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">se cambia <button aria-label="Escuchar se cambia" class="speak-inline" onclick="say('se cambia')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">nos cambiamos <button aria-label="Escuchar nos cambiamos" class="speak-inline" onclick="say('nos cambiamos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">os cambiáis <button aria-label="Escuchar os cambiáis" class="speak-inline" onclick="say('os cambiáis')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">se cambian <button aria-label="Escuchar se cambian" class="speak-inline" onclick="say('se cambian')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🔄 Pretérito indefinido</h4><div class="conj-grid"><div class="conj-item"><div class="conj-person">Yo</div><div class="conj-form">me cambié <button aria-label="Escuchar me cambié" class="speak-inline" onclick="say('me cambié')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Tú</div><div class="conj-form">te cambiaste <button aria-label="Escuchar te cambiaste" class="speak-inline" onclick="say('te cambiaste')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Él / Ella / Usted</div><div class="conj-form">se cambió <button aria-label="Escuchar se cambió" class="speak-inline" onclick="say('se cambió')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Nosotros / Nosotras</div><div class="conj-form">nos cambiamos <button aria-label="Escuchar nos cambiamos" class="speak-inline" onclick="say('nos cambiamos')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Vosotros / Vosotras</div><div class="conj-form">os cambiasteis <button aria-label="Escuchar os cambiasteis" class="speak-inline" onclick="say('os cambiasteis')" type="button">🔊</button></div></div><div class="conj-item"><div class="conj-person">Ellos / Ellas / Ustedes</div><div class="conj-form">se cambiaron <button aria-label="Escuchar se cambiaron" class="speak-inline" onclick="say('se cambiaron')" type="button">🔊</button></div></div></div><h4 style="margin:16px 0 10px">🗨️ Frases de ejemplo</h4><div style="display:grid;gap:10px"><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Nos cambiábamos de ropa en las casetas.</span><button aria-label="Escuchar" class="speak" onclick="say('Nos cambiábamos de ropa en las casetas')" type="button">🔊</button></div><div class="example-line" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--soft);border-left:4px solid var(--turq);border-radius:0 14px 14px 0;padding:12px 14px"><span>Me cambio de ropa para salir.</span><button aria-label="Escuchar" class="speak" onclick="say('Me cambio de ropa para salir')" type="button">🔊</button></div></div><p class="note" style="margin-top:14px">Reflexivo regular. «Cambiarse de ropa». Imperfecto: se cambiaba. Participio: cambiado.</p><div style="margin-top:14px"><a class="flashcard-link" href="flashcards-verbos-a2.html#cambiarse" title="Ver este verbo en Flashcards">📚 Ver cambiarse en Flashcards</a></div></div></section>
+
+<section aria-labelledby="tab-ex" id="ex" role="tabpanel" tabindex="0"><h2>✏️ Ejercicios interactivos</h2>
+<div class="card"><h3>1 · Formas del imperfecto</h3><div id="q-im1"></div></div>
+<div class="card" style="margin-top:14px"><h3>2 · Ser, ir y ver en imperfecto</h3><div id="q-im2"></div></div>
+<div class="card" style="margin-top:14px"><h3>3 · ¿Imperfecto o indefinido?</h3><div id="q-im3"></div></div>
+<div class="card" style="margin-top:14px"><h3>4 · Todavía, ya no y marcadores</h3><div id="q-im4"></div></div>
+<div class="card" style="margin-top:14px"><h3>5 · Vocabulario de la clase</h3><div id="q-im5"></div></div></section>
+
+<section aria-labelledby="tab-practica" id="practica" role="tabpanel" tabindex="0"><h2>🎯 Práctica</h2>
+<div class="card"><h3>👶 Cuando era niño/a</h3><ul class="clean"><li>Piensa en <b>una persona</b>, <b>un juguete</b>, <b>un amigo</b> y <b>un lugar</b> de tu infancia.</li><li>Descríbelos con <b>era, tenía, llevaba, vivía</b>.</li><li>Cuenta una <b>costumbre</b>: qué hacías siempre.</li><li>Termina con <b>todavía</b> o <b>ya no</b>.</li></ul><div class="example"><b>Mi primer profesor era muy simpático y llevaba gafas.</b></div><div class="example"><b>De niño, jugaba al escondite con mis amigos.</b></div><div class="example"><b>Todavía tengo ese peluche, pero ya no juego con él.</b></div></div>
+<div class="card" style="margin-top:14px"><h3>💬 Practica en pareja</h3><ul class="clean"><li>Pregunta: <b>¿Cómo eras de niño/a?</b> <b>¿Qué hacías los fines de semana?</b> <b>¿Dónde vivías?</b></li><li>Tu compañero responde y tú adivinas si <b>todavía</b> lo hace o <b>ya no</b>.</li><li>Escribe tres frases sobre tu vida: <b>de niño/a…, a los … años…, cuando…</b></li></ul><div class="example"><b>Antes vivía con mis padres, pero ya no.</b></div><div class="example"><b>¿Todavía juegas al fútbol?</b></div></div>
+<div class="card" style="margin-top:14px"><h3>🎯 Checklist</h3>
+<label><input onchange="tick(this)" type="checkbox"/> Sé las terminaciones del imperfecto de -ar, -er e -ir</label><br/>
+<label><input onchange="tick(this)" type="checkbox"/> Conozco los tres irregulares: ser, ir y ver</label><br/>
+<label><input onchange="tick(this)" type="checkbox"/> Distingo describir y costumbres de una acción única</label><br/>
+<label><input onchange="tick(this)" type="checkbox"/> Uso todavía y ya no</label><br/>
+<label><input onchange="tick(this)" type="checkbox"/> Hice la tarea: p. 123, ejercicios 2 y 3</label><br/>
+<label><input onchange="tick(this)" type="checkbox"/> Hice el apartado C de la página 16</label>
+<div class="progress" style="margin-top:12px"><span id="bar"></span></div><p class="small" id="count">0/6 completado</p></div></section>
+
+<div class="home-nav"><a aria-label="Volver al inicio del curso" class="home-link bottom-home" href="index.html">🏠 Volver al inicio</a></div>
+<footer>Registro individual de la clase del 14/12/2026. Basado en la pizarra, las páginas del libro y las notas de la clase.</footer>
+</div>
+<script>
+let esVoice=null, speechRate=0.88;
+function showTab(id,btn){
+ const target=document.getElementById(id); if(!target)return;
+ document.querySelectorAll('section[role="tabpanel"]').forEach(s=>s.classList.remove('active'));
+ target.classList.add('active');
+ document.querySelectorAll('.tab-nav button[role="tab"]').forEach(b=>{
+  const active=b===btn || b.dataset.tab===id;
+  b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));b.setAttribute('tabindex',active?'0':'-1');
+ });
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function pickEs(){if(!('speechSynthesis' in window))return;const vs=speechSynthesis.getVoices();esVoice=vs.find(v=>v.lang==='es-ES')||vs.find(v=>v.lang&&v.lang.toLowerCase().startsWith('es'))||null;}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=pickEs;pickEs();}
+function say(txt){
+ if(!('speechSynthesis' in window)){return;}
+ // Limpiar símbolos de formato para que el lector pronuncie el contenido, no las barras.
+ const spoken=String(txt)
+  .replace(/[|]+/g,' ')
+  .replace(/_{2,}/g,', ... ,')
+  .replace(/\s*\/\s*/g, ', ')
+  .replace(/(?:^|\s):-{1,}\s*/g, ' ')
+  .replace(/[-]{2,}/g, ' ')
+  .replace(/\s{2,}/g, ' ')
+  .trim();
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(spoken);u.lang='es-ES';u.rate=speechRate;if(esVoice)u.voice=esVoice;speechSynthesis.speak(u);
+}
+function setSpeechSpeed(rate,btn){speechRate=rate;document.querySelectorAll('.speed-btn').forEach(b=>b.classList.toggle('active',b===btn));}
+document.addEventListener('DOMContentLoaded',()=>{
+ document.querySelectorAll('.tab-nav button[role="tab"]').forEach(btn=>{btn.addEventListener('click',()=>showTab(btn.dataset.tab,btn));btn.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();const tabs=[...document.querySelectorAll('.tab-nav button[role="tab"]')];const i=tabs.indexOf(btn);const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];next.focus();showTab(next.dataset.tab,next);}});});
+ document.querySelectorAll('.speed-btn').forEach(btn=>btn.addEventListener('click',()=>setSpeechSpeed(Number(btn.dataset.rate),btn)));
+ const theme=document.querySelector('.theme-toggle');if(theme)theme.addEventListener('click',()=>{const light=document.documentElement.getAttribute('data-theme')!=='light';document.documentElement.setAttribute('data-theme',light?'light':'dark');theme.textContent=light?'☀️':'🌙';theme.setAttribute('aria-pressed',String(!light));});
+});
+// botón 🔊 en cada frase de ejemplo de TODAS las pestañas (solo el texto en español, dentro de <b>)
+document.querySelectorAll('.example').forEach(el=>{
+ const b=el.querySelector('b'); if(!b) return;
+ const txt=b.textContent.trim();
+ const wrap=document.createElement('span');
+ while(el.firstChild) wrap.appendChild(el.firstChild);
+ el.appendChild(wrap);
+ el.classList.add('sayable');
+ const btn=document.createElement('button');
+ btn.type='button';btn.className='speak';btn.textContent='🔊';
+ btn.setAttribute('aria-label','Escuchar: '+txt);
+ btn.onclick=()=>say(txt);
+ el.appendChild(btn);
+});
+const HAS_TTS='speechSynthesis' in window;
+if(!HAS_TTS) document.querySelectorAll('.sound-bar').forEach(x=>x.style.display='none');
+
+function makeQuiz(id,qs){
+  const box=document.getElementById(id); if(!box)return;
+  box.innerHTML='';
+  const form=document.createElement('div'); form.className='quiz-all';
+  qs.forEach((q,qi)=>{
+    const card=document.createElement('div');card.className='quiz-question';
+    const questionHead=document.createElement('div');questionHead.className='quiz-question-head';
+    const p=document.createElement('p');p.innerHTML='<b>'+q.t+'</b>';questionHead.appendChild(p);
+    const audio=document.createElement('button');audio.type='button';audio.className='quiz-audio';audio.textContent='🔊';audio.title='Escuchar la pregunta';audio.setAttribute('aria-label','Escuchar la pregunta');
+    audio.onclick=()=>say(q.t);
+    questionHead.appendChild(audio);card.appendChild(questionHead);
+    const grid=document.createElement('div');grid.className='choice-grid';
+    q.o.forEach((opt,i)=>{const optionWrap=document.createElement('div');optionWrap.className='quiz-option';const b=document.createElement('button');b.type='button';b.className='choice';b.dataset.i=i;b.textContent=opt;b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{
+        // Cada alternativa también se pronuncia al hacer clic.
+        // El audio usa el mismo control global Lento / Normal / Rápido.
+        say(opt);
+        const buttons=[...card.querySelectorAll('.choice')];
+        const fb=card.querySelector('.feedback');
+        buttons.forEach(x=>{x.classList.remove('selected','correct','wrong');x.setAttribute('aria-pressed','false');});
+        b.classList.add('selected');b.setAttribute('aria-pressed','true');card.dataset.answer=i;
+        if(i===q.a){
+          b.classList.add('correct');
+          fb.className='feedback ok';
+          fb.innerHTML='✅ Correcto.'+(q.e?'<br>'+q.e:'');
+          card.dataset.correct='true';
+        }else{
+          b.classList.add('wrong');
+          fb.className='feedback bad';
+          fb.innerHTML='❌ Incorrecto. Vuelve a intentarlo.';
+          card.dataset.correct='false';
+        }
+      });optionWrap.appendChild(b);grid.appendChild(optionWrap);});
+    card.appendChild(grid);
+    const fb=document.createElement('div');fb.className='feedback';fb.setAttribute('aria-live','polite');card.appendChild(fb);
+    form.appendChild(card);
+  });
+  const check=document.createElement('button');check.type='button';check.className='check-all';check.textContent='Comprobar Respuestas';
+  const result=document.createElement('div');result.className='quiz-result';result.setAttribute('aria-live','polite');
+  check.addEventListener('click',()=>{
+    let score=0, unanswered=0;
+    form.querySelectorAll('.quiz-question').forEach((card,qi)=>{
+      const q=qs[qi], selected=card.querySelector('.choice.selected'), buttons=card.querySelectorAll('.choice'), fb=card.querySelector('.feedback');
+      if(selected && Number(selected.dataset.i)===q.a){score++;}
+      else if(!selected){unanswered++;fb.className='feedback bad';fb.innerHTML='⚠️ Falta responder esta pregunta.';}
+    });
+    const incorrect=qs.length-score-unanswered;
+    result.innerHTML='<div class=\"result-main\">Resultado: <strong>'+score+' de '+qs.length+'</strong> respuestas correctas.</div>'
+      +'<div class=\"result-stats\"><span class=\"result-ok\">✅ '+score+' correctas</span>'
+      +'<span class=\"result-bad\">❌ '+incorrect+' incorrectas</span>'
+      +'<span class=\"result-warn\">⚠️ '+unanswered+' sin responder</span></div>';
+    check.disabled=true;
+  });
+  box.appendChild(form);box.appendChild(check);box.appendChild(result);
+}
+
+makeQuiz("q-im1",[{"t": "Yo ___ (cantar) mucho de niño.", "o": ["canté", "cantaba", "cantó"], "a": 1, "e": "-AR: -aba."}, {"t": "Nosotros ___ (vivir) cerca de la playa.", "o": ["vivíamos", "vivimos", "viviremos"], "a": 0, "e": "-IR: -íamos."}, {"t": "Tú ___ (comer) siempre en casa.", "o": ["comerás", "comiste", "comías"], "a": 2, "e": "-ER: -ías."}, {"t": "Ellos ___ (jugar) al escondite.", "o": ["jugó", "jugarán", "jugaban"], "a": 2, "e": "-ar: jugaban; no cambia la raíz."}, {"t": "Yo me ___ (acostar) temprano.", "o": ["acostaba", "acosté", "acuesto"], "a": 0, "e": "Reflexivo: me acostaba."}]);
+makeQuiz("q-im2",[{"t": "Cuando ___ niño, vivía en un pueblo. (yo, ser)", "o": ["soy", "era", "fui"], "a": 1, "e": "Yo era."}, {"t": "Nosotros ___ a la playa en verano. (ir)", "o": ["fuimos", "iremos", "íbamos"], "a": 2, "e": "Nosotros íbamos."}, {"t": "Mi abuelo ___ muy elegante. (ser)", "o": ["era", "estuvo", "será"], "a": 0, "e": "Él era."}, {"t": "Vosotros ___ la tele por la noche. (ver)", "o": ["veíais", "visteis", "veréis"], "a": 0, "e": "Vosotros veíais."}, {"t": "Ellos ___ muy amigos. (ser)", "o": ["fueron", "eran", "están"], "a": 1, "e": "Ellos eran."}]);
+makeQuiz("q-im3",[{"t": "De niño, ___ al parque todos los días.", "o": ["iba", "fui", "voy"], "a": 0, "e": "Hábito: imperfecto."}, {"t": "Ayer ___ al cine con mi hermana.", "o": ["fui", "iré", "iba"], "a": 0, "e": "Acción única: indefinido."}, {"t": "Mi maestra ___ el pelo rojo.", "o": ["tuvo", "tenía", "tiene"], "a": 1, "e": "Descripción: imperfecto."}, {"t": "El hotel ___ muy bonito.", "o": ["fue", "es", "era"], "a": 2, "e": "Descripción del pasado."}, {"t": "Cuando tenía diez años, ___ en un pueblo.", "o": ["vivía", "vivo", "viví"], "a": 0, "e": "Circunstancia: imperfecto."}]);
+makeQuiz("q-im4",[{"t": "Éramos amigos y ___ somos amigos.", "o": ["nunca", "ya no", "todavía"], "a": 2, "e": "Todavía = ahora también."}, {"t": "Antes vivía en Madrid, pero ___ vivo allí.", "o": ["ya no", "todavía", "antes"], "a": 0, "e": "Ya no = ahora no."}, {"t": "Mi hermano ___ juega al fútbol (sigue jugando).", "o": ["todavía", "nunca", "ya no"], "a": 0, "e": "Todavía."}, {"t": "«De niño» significa…", "o": ["cuando soy niño", "cuando era niño", "cuando seré niño"], "a": 1, "e": "De niño = cuando era niño."}, {"t": "A los 40 años, mi tío ___ en Estados Unidos.", "o": ["vivió", "vive", "vivía"], "a": 2, "e": "Período de la vida: imperfecto."}]);
+makeQuiz("q-im5",[{"t": "Cabina para cambiarse en la playa:", "o": ["un estanque", "un peluche", "una caseta"], "a": 2, "e": "Caseta."}, {"t": "Un niño que hace muchas travesuras es…", "o": ["elegante", "moreno", "travieso"], "a": 2, "e": "Travieso."}, {"t": "Juego con escondites:", "o": ["jugar al escondite", "jugar a las cartas", "jugar al tenis"], "a": 0, "e": "Escondite."}, {"t": "La etapa entre infancia y madurez es…", "o": ["la vejez", "la caseta", "la juventud"], "a": 2, "e": "Juventud."}, {"t": "Ropa para bañarse:", "o": ["un bañador", "una bufanda", "un abrigo"], "a": 0, "e": "Bañador."}]);
+let done=0;
+function tick(cb){
+ done+=cb.checked?1:-1;
+ document.getElementById('bar').style.width=(done/5*100)+'%';
+ document.getElementById('count').textContent=done+'/5 completado';
+}
+</script>
+</body></html>
