@@ -972,6 +972,12 @@ const verbs = [
   { word: "asistir", meaning: "",sticker: "🏫",groupKey: "ir", forms: ["asisto","asistes","asiste","asistimos","asistís","asisten"], noteKey: "sameSubir" },
   { word: "esperar", meaning: "",sticker: "⏳",groupKey: "ar", forms: ["espero","esperas","espera","esperamos","esperáis","esperan"], noteKey: "sameHablar" },
   { word: "adaptarse", meaning: "",sticker: "🌍",groupKey: "ar-refl", forms: ["me adapto","te adaptas","se adapta","nos adaptamos","os adaptáis","se adaptan"], noteKey: "reflexive" },
+  { word: "cepillarse", meaning: "",sticker: "🪮",groupKey: "ar-refl", forms: ["me cepillo","te cepillas","se cepilla","nos cepillamos","os cepilláis","se cepillan"], noteKey: "reflexive" },
+  { word: "borrar", meaning: "",sticker: "🗑️",groupKey: "ar", forms: ["borro","borras","borra","borramos","borráis","borran"], noteKey: "sameHablar" },
+  { word: "clasificar", meaning: "",sticker: "🗂️",groupKey: "ar", forms: ["clasifico","clasificas","clasifica","clasificamos","clasificáis","clasifican"], noteKey: "tocarNote" },
+  { word: "imprimir", meaning: "",sticker: "🖨️",groupKey: "ir", forms: ["imprimo","imprimes","imprime","imprimimos","imprimís","imprimen"], noteKey: "sameSubir" },
+  { word: "regalar", meaning: "",sticker: "🎁",groupKey: "ar", forms: ["regalo","regalas","regala","regalamos","regaláis","regalan"], noteKey: "sameHablar" },
+  { word: "enterarse", meaning: "",sticker: "📰",groupKey: "ar-refl", forms: ["me entero","te enteras","se entera","nos enteramos","os enteráis","se enteran"], noteKey: "reflexive" },
   { word: "doler", meaning: "",sticker: "🤕",groupKey: "oue", forms: ["duelo","dueles","duele","dolemos","doléis","duelen"], noteKey: "sameComprobar" },
   { word: "combatir", meaning: "",sticker: "🥊",groupKey: "ir", forms: ["combato","combates","combate","combatimos","combatís","combaten"], noteKey: "sameSubir" },
   { word: "nadar", meaning: "",sticker: "🏊",groupKey: "ar", forms: ["nado","nadas","nada","nadamos","nadáis","nadan"], noteKey: "sameHablar" },
@@ -1284,6 +1290,12 @@ const MEAN = {
   "asistir": { pt: "assistir / comparecer", en: "to attend" },
   "esperar": { pt: "esperar", en: "to wait / to hope" },
   "adaptarse": { pt: "adaptar-se", en: "to adapt" },
+  "cepillarse": { pt: "escovar-se", en: "to brush (oneself)" },
+  "borrar": { pt: "apagar / deletar", en: "to erase / to delete" },
+  "clasificar": { pt: "classificar", en: "to classify" },
+  "imprimir": { pt: "imprimir", en: "to print" },
+  "regalar": { pt: "presentear / dar de presente", en: "to give (as a gift)" },
+  "enterarse": { pt: "ficar sabendo / tomar conhecimento", en: "to find out" },
   "doler": { pt: "doer", en: "to hurt / ache" },
   "combatir": { pt: "combater", en: "to fight / combat" },
   "nadar": { pt: "nadar", en: "to swim" },
@@ -1822,6 +1834,54 @@ const PAST_FORMS = {
   "nos adaptamos",
   "os adaptasteis",
   "se adaptaron"
+ ],
+ "cepillarse": [
+  "me cepillé",
+  "te cepillaste",
+  "se cepilló",
+  "nos cepillamos",
+  "os cepillasteis",
+  "se cepillaron"
+ ],
+ "borrar": [
+  "borré",
+  "borraste",
+  "borró",
+  "borramos",
+  "borrasteis",
+  "borraron"
+ ],
+ "clasificar": [
+  "clasifiqué",
+  "clasificaste",
+  "clasificó",
+  "clasificamos",
+  "clasificasteis",
+  "clasificaron"
+ ],
+ "imprimir": [
+  "imprimí",
+  "imprimiste",
+  "imprimió",
+  "imprimimos",
+  "imprimisteis",
+  "imprimieron"
+ ],
+ "regalar": [
+  "regalé",
+  "regalaste",
+  "regaló",
+  "regalamos",
+  "regalasteis",
+  "regalaron"
+ ],
+ "enterarse": [
+  "me enteré",
+  "te enteraste",
+  "se enteró",
+  "nos enteramos",
+  "os enterasteis",
+  "se enteraron"
  ],
  "doler": [
   "dolí",
